@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acrer"
+version = "1.0.1"
+description = "Accessibility Model for Urban Recreation in Python"
+readme = "README.md"
+authors = [
+    { name = "Georgios Martakis", email = "georgios.martakis@gmail.com" }
+]
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.20.0",
+    "pandas>=1.5.0",
+    "scipy>=1.9.0",
+    "openpyxl>=3.0.0"
+]
+
+[project.optional-dependencies]
+spatial = ["geopandas>=0.12.0", "shapely>=2.0.0"]
+qp = ["qpsolvers>=3.0.0", "quadprog>=0.1.11"]
+dev = ["pytest>=7.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+acrer = ["extdata/*.db", "extdata/basic_tables/*.csv"]
