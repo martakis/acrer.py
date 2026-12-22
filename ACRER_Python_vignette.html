@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accessibility Model for Urban Recreation (acrer Python Vignette)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --united-primary: #e95420;
+    --united-dark: #772953;
+    --text-main: #2c3e50;
+    --bg-light: #fafafa;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    background: #ffffff;
+    line-height: 1.65;
+  }
+  .page-wrapper {
+    display: flex;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 28px 24px 64px 24px;
+    gap: 36px;
+  }
+  .toc-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: #fdfdfd;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid var(--united-primary);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+  .toc-title {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--united-dark);
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .toc-link {
+    display: block;
+    text-decoration: none;
+    color: #374151;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    line-height: 1.35;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-link:hover {
+    background: #fff3ee;
+    color: var(--united-primary);
+  }
+  .toc-h3 {
+    padding-left: 20px;
+    font-size: 12.2px;
+    color: #6b7280;
+  }
+  .main-content {
+    flex: 1;
+    min-width: 0;
+  }
+  h1 {
+    font-size: 28px;
+    color: var(--united-dark);
+    border-bottom: 2px solid var(--united-primary);
+    padding-bottom: 10px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 21px;
+    color: var(--united-primary);
+    margin-top: 34px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 17px;
+    color: var(--united-dark);
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    font-size: 14.5px;
+    color: #374151;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p, li {
+    font-size: 15px;
+  }
+  ul, ol {
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 28px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #f3f4f6;
+    color: #c7254e;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  pre.code-block {
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid var(--united-primary);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  pre.code-block code {
+    background: transparent;
+    color: #1f2937;
+    padding: 0;
+    font-size: 13.2px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0 22px 0;
+  }
+  table.vignette-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+  }
+  table.vignette-table th {
+    background: #f8f9fa;
+    color: #111827;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-top: 2px solid #d1d5db;
+    border-bottom: 2px solid #d1d5db;
+  }
+  table.vignette-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  table.vignette-table tr:nth-child(even) td {
+    background: #fcfcfc;
+  }
+  .math-block {
+    margin: 16px 0;
+    padding: 8px 12px;
+    background: #fafafa;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  @media (max-width: 900px) {
+    .page-wrapper {
+      flex-direction: column;
+    }
+    .toc-sidebar {
+      width: 100%;
+      position: static;
+      max-height: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <a class="toc-link toc-h2" href="#1-introduction">1. Introduction</a><a class="toc-link toc-h2" href="#2-package-architecture">2. Package Architecture</a><a class="toc-link toc-h2" href="#3-basic-tables-sql-queries-and-complete-tables">3. Basic Tables, SQL Queries, and Complete Tables</a><a class="toc-link toc-h3" href="#31-the-wageningen-case-study-dataset">3.1 The Wageningen Case Study Dataset</a><a class="toc-link toc-h3" href="#32-inspecting-and-editing-the-14-basic-tables">3.2 Inspecting and Editing the 14 Basic Tables</a><a class="toc-link toc-h2" href="#4-optimization-process">4. Optimization Process</a><a class="toc-link toc-h3" href="#41-cross-tabulation-and-incidence-grouping-crosstab">4.1 Cross-Tabulation and Incidence Grouping (crosstab)</a><a class="toc-link toc-h3" href="#42-design-matrices-and-timemax-vector">4.2 Design Matrices and timeMax Vector</a><a class="toc-link toc-h3" href="#43-quadratic-programming-solve_qp">4.3 Quadratic Programming (solve_qp)</a><a class="toc-link toc-h3" href="#44-interior-point-linear-programming-interior_point">4.4 Interior Point Linear Programming (interior_point)</a><a class="toc-link toc-h2" href="#5-vectorized-expected-visit-duration">5. Vectorized Expected Visit Duration</a><a class="toc-link toc-h2" href="#6-simulation-results-pivot-tables-and-interactive-maps">6. Simulation Results, Pivot Tables, and Interactive Maps</a><a class="toc-link toc-h3" href="#61-running-the-complete-simulation">6.1 Running the Complete Simulation</a><a class="toc-link toc-h3" href="#62-summary-pivot-tables-pivotcsv-pivot6csv">6.2 Summary Pivot Tables (pivot.csv – pivot6.csv)</a><a class="toc-link toc-h3" href="#63-interactive-mapview-maps">6.3 Interactive mapview Maps</a><a class="toc-link toc-h2" href="#7-adapting-the-model-to-a-new-city-or-region">7. Adapting the Model to a New City or Region</a><a class="toc-link toc-h2" href="#8-references">8. References</a><a class="toc-link toc-h2" href="#appendix-a-the-14-basic-input-tables-databasic_tables">Appendix A: The 14 Basic Input Tables (data/basic_tables/)</a><a class="toc-link toc-h2" href="#appendix-b-python-dependencies-solve_qp-example">Appendix B: Python Dependencies &amp; solve_qp Example</a><a class="toc-link toc-h3" href="#required-python-packages">Required Python Packages</a><a class="toc-link toc-h3" href="#example-solving-a-constrained-quadratic-program-with-acrersolve_qp">Example: Solving a Constrained Quadratic Program with acrer.solve_qp</a>
+  </nav>
+  <main class="main-content">
+    <h1 id="accessibility-model-for-urban-recreation-acrer-python-vignette">Accessibility Model for Urban Recreation (<code>acrer</code> — Python Vignette)</h1>
+<p><strong>Author:</strong> G. Martakis</p>
+<p><strong>Version:</strong> 1.0.1</p>
+<p><strong>License:</strong> GPL-3.0-or-later</p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<p>The <strong>ACRER</strong> model (<em>Accessibility for Recreation</em>) is based on the original <strong>ACRE</strong> model developed in 1995 by J.C.A.M. Bervaes, H.J.J. Kroon, G.F.P. Martakis, and D.C. van der Werf (Bervaes <em>et al.</em>, 1996, 1999). It uses <strong>Quadratic Programming (QP)</strong> and <strong>Interior Point Linear Programming (LP)</strong> optimization to simulate how household recreation groups distributed across urban origin postal codes (<strong>zip codes</strong>) allocate trips across surrounding <strong>recreation areas</strong> (forests, nature reserves, parks, and sights) using three transport modes: <strong>on foot</strong>, <strong>by bicycle</strong>, or <strong>by car</strong>.</p>
+<p>The model accounts for:</p>
+<ul>
+<li><strong>Demographics & Budgets</strong>: Household composition (adults, children, dogs) and daily/annual recreation budgets.</li>
+<li><strong>Activity Preferences</strong>: Minimum and maximum annual frequencies and desired stay durations across 10 activity patterns.</li>
+<li><strong>Time-Budget Segments</strong>: Available recreation days and hours across 4 time segments.</li>
+<li><strong>Spatial & Transport Constraints</strong>: Origin–destination distances, travel speeds, waiting times, fuel/transport costs, entrance fees, and parking prices.</li>
+</ul>
+<p>The Python package <strong><code>acrer</code></strong> is a standalone, pure-Python implementation of the R <code>ACRER</code> package. It requires no R runtime, bundles the complete Wageningen relational dataset (both as a SQLite database and as 14 human-editable CSV tables), vectorizes the expected visit duration integral in NumPy, and produces identical numerical results, summary pivot tables, and interactive <code>mapview</code>-style Leaflet maps.</p>
+<hr />
+<h2 id="2-package-architecture">2. Package Architecture</h2>
+<p>The Python package (<code>src/acrer/</code>) is organized into seven modular components that mirror the R scripts in <code>ACRER</code>:</p>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:left">Python Module</th>
+<th style="text-align:left">R Counterpart</th>
+<th style="text-align:left">Purpose</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><code>acrer.simulation</code> (<code>simulation.py</code>)</td>
+<td style="text-align:left"><code>Wageningen_SQLite_2023.R</code></td>
+<td style="text-align:left">Main simulation pipeline (<code>run_acrer_model</code> / <code>run_Acrer_model</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.queries</code> (<code>queries.py</code>, <code>queries_sql.py</code>)</td>
+<td style="text-align:left"><code>Run_Queries.R</code></td>
+<td style="text-align:left">Loads/saves the 14 Basic Tables and executes the 13 SQL queries (<code>Run_Queries</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.db</code> (<code>db.py</code>)</td>
+<td style="text-align:left"><code>db_connection.R</code></td>
+<td style="text-align:left">SQLite database connection (<code>wageningen_conn</code>, <code>read_table</code>, <code>list_tables</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.crosstab</code> (<code>crosstab.py</code>)</td>
+<td style="text-align:left"><code>crosstab_E.R</code>, <code>NGroup0.R</code>–<code>NGroup4.R</code></td>
+<td style="text-align:left">Dynamic binary incidence matrix grouping (<code>crosstab</code>, <code>NGroup0</code>–<code>NGroup4</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.combinations</code> (<code>combinations.py</code>)</td>
+<td style="text-align:left"><code>combinations.R</code>, <code>rep_row.R</code></td>
+<td style="text-align:left">Random binary combination matrix generator (<code>combinations</code>) and row replication (<code>rep_row</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.optimization</code> (<code>optimization.py</code>)</td>
+<td style="text-align:left"><code>quadprog::solve.QP</code>, <code>intpoint::interior_point</code></td>
+<td style="text-align:left">Goldfarb–Idnani active-set QP solver (<code>solve_qp</code>) and Vanderbei LP solver (<code>interior_point</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.duration</code> (<code>duration.py</code>)</td>
+<td style="text-align:left"><code>expected_visit_duration.R</code></td>
+<td style="text-align:left">Vectorized expected visit duration integral (<code>expected_visit_duration</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.pivots</code> (<code>pivots.py</code>)</td>
+<td style="text-align:left"><code>pivottabler</code> / <code>rpivotTable</code></td>
+<td style="text-align:left">Generates and exports the 7 summary pivot tables (<code>pivot.csv</code>–<code>pivot6.csv</code>, HTML & Excel)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>acrer.maps</code> (<code>maps.py</code>)</td>
+<td style="text-align:left"><code>mapview</code> in <code>Wageningen_SQLite_2023.R</code></td>
+<td style="text-align:left">Interactive Leaflet/OpenStreetMap maps (<code>map_zip_codes</code>, <code>map_recreation_areas</code>)</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="3-basic-tables-sql-queries-and-complete-tables">3. Basic Tables, SQL Queries, and Complete Tables</h2>
+<h3 id="31-the-wageningen-case-study-dataset">3.1 The Wageningen Case Study Dataset</h3>
+<p>The bundled dataset models <strong>9 four-digit origin zip codes</strong> (<code>6701</code>–<code>6709</code>) in the city of Wageningen and <strong>33 destination recreation areas</strong> within ~37 km of Wageningen:</p>
+<ul>
+<li><strong>52 Household/Group Types (<code>hgpID</code> 1..52)</strong>: Formed from 10 household types and 18 group types (varying by adult age, number/age of children, car ownership, and dog ownership), documented in <code>Table_14_hgpID_groups_types</code> and <code>Table_16_hgpID_min_max_budgets</code>.</li>
+<li><strong>10 Activity Patterns (<code>activity_pattern</code> 1..10)</strong>: Stationary, walking, cycling, dog walking, sightseeing, and combined activities, with fixed/hourly/per-person costs in <code>Table_5_activities_definition_costs</code> and frequency/duration bounds in <code>Table_10_hgpId_activity_time</code>.</li>
+<li><strong>3 Transport Modes (<code>transport_type_ID</code> 1..3)</strong>: On foot (<code>1</code>), bicycle (<code>2</code>), and car (<code>3</code>), with speed, distance bounds, and per-km costs in <code>Table_15_Transport_Type_costs</code> and origin–destination distances in <code>Table_9_zip_code_RecrID_distances</code>.</li>
+<li><strong>4 Time Segments (<code>Time_segment</code> 1..4)</strong>: Available days and daily hours per time segment in <code>Time_segment_selected</code>.</li>
+</ul>
+<h3 id="32-inspecting-and-editing-the-14-basic-tables">3.2 Inspecting and Editing the 14 Basic Tables</h3>
+<p>All <strong>14 Basic Input Tables</strong> (<code>dataset1</code>) are stored as human-editable CSV files in <code>data/basic_tables/</code> (see <strong>Appendix A</strong> for the complete list) and can also be viewed in your browser via <code>output/HTML/Basic_Tables.html</code> or in Excel via <code>output/basic_tables/Basic_Tables.xlsx</code>.</p>
+<pre class="code-block"><code class="language-python">import acrer
+
+# Load all 14 basic tables as a dictionary of pandas DataFrames
+dataset1 = acrer.load_basic_tables(&quot;data/basic_tables&quot;)
+for i, (name, df) in enumerate(dataset1.items(), start=1):
+    print(f&quot;{i:2d}. {name}: {df.shape[0]} rows x {df.shape[1]} cols&quot;)</code></pre>
+<p>If you edit any CSV file in <code>data/basic_tables/</code> (for example, adding a new postal code to <code>zip_code_coordinates.csv</code> or adjusting prices/coordinates in <code>Table_2_RecrID_type_coordinates_prices.csv</code>) or modify a DataFrame in <code>dataset1</code>, passing <code>dataset1</code> into <code>acrer.Run_Queries(dataset1)</code> executes the 13 relational SQLite queries to synthesize the <strong>Complete Tables</strong> (<code>dataset2</code>):</p>
+<pre class="code-block"><code class="language-python"># Combine the 14 Basic Tables with the 13 SQL Queries
+final_table, data, act_info, time_info = acrer.Run_Queries(dataset1)
+print(&quot;Final_table:&quot;, final_table.shape)  # (164024, 62)
+print(&quot;data:&quot;, data.shape)                # (1092, 4)</code></pre>
+<p>From <code>Final_table</code> (<code>164,024</code> records × <code>62</code> columns), SQL aggregation produces <code>data</code> (<code>1,092</code> records of <code>RecrID</code>, <code>activity_pattern</code>, <code>transport_type_ID</code>, <code>Time_segment</code>), <strong><code>ActInfo</code></strong> (Table 1), and <strong><code>TimeInfo</code></strong> (Table 2):</p>
+<h4 id="table-1-actinfo-average-maximum-visits-per-activity-pattern">Table 1: <code>ActInfo</code> (Average Maximum Visits per Activity Pattern)</h4>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:center"><code>activity_pattern</code></th>
+<th style="text-align:center"><code>maximum_number_of_times_per_activity</code></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">32.91</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">56.24</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">50.14</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">46.65</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">38.55</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">34.03</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:center">49.88</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">44.07</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:center">52.56</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:center">38.69</td>
+</tr>
+</tbody></table></div>
+<h4 id="table-2-timeinfo-available-days-per-time-segment">Table 2: <code>TimeInfo</code> (Available Days per Time Segment)</h4>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:center"><code>Time_segment</code></th>
+<th style="text-align:center"><code>AvgOfnumber_available_per_time_segment</code> (<code>NumberAvail</code>)</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">15.00</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">10.00</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4.90</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">3.00</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="4-optimization-process">4. Optimization Process</h2>
+<h3 id="41-cross-tabulation-and-incidence-grouping-crosstab">4.1 Cross-Tabulation and Incidence Grouping (<code>crosstab</code>)</h3>
+<p>Only the unique combinations of <code>(RecrID, activity_pattern, Time_segment)</code> are needed for the structural optimization:</p>
+<ol>
+<li><strong>Grouping Recreation Areas (<code>groupsRecr_at</code>)</strong>:</li>
+</ol>
+<p>Grouping <code>data</code> (<code>1,092</code> rows) by <code>(RecrID, activity_pattern, Time_segment)</code> yields <strong><code>cdata</code></strong> (<code>515</code> unique combinations). Passing <code>RmatrixA = cdata[[&quot;RecrID&quot;]]</code> and <code>CmatrixA = cdata[[&quot;activity_pattern&quot;, &quot;Time_segment&quot;]]</code> to <code>acrer.crosstab()</code> builds a \(33 \times 35\) binary presence/absence matrix and partitions the 33 recreation areas into <strong>10 homogeneous groups (<code>groupsRecr_at</code>)</strong> that share identical activity and time-segment availability profiles.</p>
+<ol>
+<li><strong>Grouping Activity–Time Segment Profiles (<code>groupsRecr_act_ts</code>)</strong>:</li>
+</ol>
+<p>Aggregating <code>cdata</code> by <code>(groupsRecr_at, activity_pattern, Time_segment)</code> yields <strong><code>data2</code></strong> (<code>133</code> rows) with location counts <code>number_of_locations</code>. A second call to <code>acrer.crosstab()</code> builds a \(48 \times 4\) presence matrix (<code>Table</code>) across the 4 time segments and classifies the 48 <code>(groupsRecr_at, activity_pattern)</code> units into <strong>3 time-segment availability groups (<code>groupsRecr_act_ts</code> = 4, 1, 37)</strong>, summarized in <strong><code>data3b</code></strong> (\(48 \times 4\)) and <strong><code>data7</code></strong> (Table 3):</p>
+<h4 id="table-3-data7-time-segment-presence-profiles-per-groupsrecr_act_ts">Table 3: <code>data7</code> (Time-Segment Presence Profiles per <code>groupsRecr_act_ts</code>)</h4>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:center">Row</th>
+<th style="text-align:center"><code>groupsRecr_act_ts</code></th>
+<th style="text-align:center">Segment 1</th>
+<th style="text-align:center">Segment 2</th>
+<th style="text-align:center">Segment 3</th>
+<th style="text-align:center">Segment 4</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">37</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+</tr>
+</tbody></table></div>
+<h3 id="42-design-matrices-and-timemax-vector">4.2 Design Matrices and <code>timeMax</code> Vector</h3>
+<p>From <code>data3b</code> (\(48 \times 4\)), three indicator design matrices are constructed without intercept:</p>
+<ul>
+<li><code>design1</code> (\(10 \times 48\)): Row-normalized indicator matrix for the 10 <code>groupsRecr_at</code> levels.</li>
+<li><code>design2</code> (\(10 \times 48\)): Binary indicator matrix for the 10 <code>activity_pattern</code> levels.</li>
+<li><code>design3</code> (\(3 \times 48\)): Binary indicator matrix for the 3 <code>groupsRecr_act_ts</code> levels.</li>
+</ul>
+<p>Using the canonical \(9 \times 3\) binary combination matrix <strong><code>c3</code></strong> (Table 4) generated by <code>acrer.combinations(3)</code> and multiplying \(\mathbf{p} = (\mathbf{c}_3 \cdot \mathbf{data}_8) > 0\) (\(9 \times 4\), Table 5) by <code>NumberAvail</code> (\(4 \times 1\), Table 6) gives the 9 upper-bound time constraints <strong><code>timeMax</code></strong> (Table 7):</p>
+<h4 id="table-4-c3-9-times-3-table-5-p-9-times-4-and-table-7-timemax-9-times-1">Table 4 (<code>c3</code>, \(9 \times 3\)), Table 5 (<code>p</code>, \(9 \times 4\)), and Table 7 (<code>timeMax</code>, \(9 \times 1\))</h4>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:center">Row</th>
+<th style="text-align:center"><code>c3[:, 1]</code></th>
+<th style="text-align:center"><code>c3[:, 2]</code></th>
+<th style="text-align:center"><code>c3[:, 3]</code></th>
+<th style="text-align:center"><code>p[:, 1]</code></th>
+<th style="text-align:center"><code>p[:, 2]</code></th>
+<th style="text-align:center"><code>p[:, 3]</code></th>
+<th style="text-align:center"><code>p[:, 4]</code></th>
+<th style="text-align:center"><code>timeMax</code></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">32.90</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">FALSE</td>
+<td style="text-align:center">FALSE</td>
+<td style="text-align:center">25.00</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">TRUE</td>
+<td style="text-align:center">FALSE</td>
+<td style="text-align:center">FALSE</td>
+<td style="text-align:center">25.00</td>
+</tr>
+</tbody></table></div>
+<h3 id="43-quadratic-programming-solve_qp">4.3 Quadratic Programming (<code>solve_qp</code>)</h3>
+<p>To distribute visits across the 48 <code>(groupsRecr_at, activity_pattern)</code> units as evenly as possible across locations and in proportion to maximum activity demand, <code>acrer.solve_qp</code> solves the strictly convex Quadratic Programming problem (Goldfarb & Idnani, 1983):</p>
+<div class="math-block">\[\min_{\mathbf{x}} \left( -\mathbf{d}^T \mathbf{x} + \frac{1}{2} \mathbf{x}^T \mathbf{D} \mathbf{x} \right) \quad \text{subject to} \quad \mathbf{A}^T \mathbf{x} \ge \mathbf{b}_0\]</div>
+<p>where:</p>
+<ul>
+<li><strong>Hessian Matrix (\(\mathbf{D}\), \(48 \times 48\))</strong>:</li>
+</ul>
+<div class="math-block">\[\mathbf{D} = \frac{1}{2}\left(\mathbf{m}_1 + \mathbf{m}_2 + \mathbf{m}_3 + \mathbf{m}_4 + \mathbf{m}_5\right)\]</div>
+<p>combining the reciprocal location counts \(\mathbf{m}_1 = \operatorname{diag}(1/\text{loc})\), the group-level location weights \(\mathbf{m}_2\), the activity demand proportions \(\mathbf{m}_3 = \text{design2}^T \operatorname{diag}(1/\Sigma^2)\text{design2}\) (where \(\Sigma = \sum_{i=1}^{10} \text{ActMax}_i = 443.71\)), and the global coupling matrices \(\mathbf{m}_4, \mathbf{m}_5\).</p>
+<ul>
+<li><strong>Linear Vector (\(\mathbf{d}\), \(48 \times 1\))</strong>:</li>
+</ul>
+<div class="math-block">\[\mathbf{d} = -\left(\frac{1}{2}\mathbf{l}_1^T + \mathbf{l}_2\right), \quad \mathbf{l}_1 = 2 \mathbf{g}_{11}\,\text{design2}, \quad \mathbf{l}_2 = -2\Sigma\,\mathbf{1}_{48}\]</div>
+<ul>
+<li><strong>Linear Constraints (\(\mathbf{A}\), \(48 \times 77\); \(\mathbf{b}_0\), \(77 \times 1\))</strong>:</li>
+</ul>
+<p>Combines the 29 upper/lower constraint rows \(\mathbf{lin\_mat} = [\mathbf{c}_3\text{design3};\; \text{design2};\; -\text{design2}]\) bounded by \(\mathbf{lin\_cond\_max} = [\text{timeMax};\; \text{ActMax};\; \mathbf{0}]\) together with 48 non-negativity bounds \(\mathbf{x} \ge \mathbf{0}\).</p>
+<p>Solving <code>qp_res = acrer.solve_qp(Dmat, dvec, Amat, bvec)</code> yields the optimal 48-element visit vector <code>qp_solution</code> (<code>n_sol</code>).</p>
+<h3 id="44-interior-point-linear-programming-interior_point">4.4 Interior Point Linear Programming (<code>interior_point</code>)</h3>
+<p>Next, the 48 unit visit totals (<code>n_sol</code>) are allocated across the <strong>133 active <code>(unit, Time_segment)</code> cells</strong> in <code>Table</code> using the projected-gradient Interior Point LP algorithm of Vanderbei, Meketon & Freedman (1986) implemented in <code>acrer.interior_point</code>:</p>
+<div class="math-block">\[\max_{\mathbf{x} \ge \mathbf{0}} \mathbf{c}^T \mathbf{x} \quad \text{subject to} \quad \mathbf{M}\mathbf{x} \le \mathbf{b}_M\]</div>
+<p>where \(\mathbf{M} = [\mathbf{z}_{11};\; \mathbf{z}_{12}]\) (\(52 \times 133\)) links each active variable to its unit (\(48\) rows) and time segment (\(4\) rows), and \(\mathbf{b}_M = [\text{n\_sol};\; \text{NumberAvail}]\) (\(52 \times 1\)). Reconstructing the \(48 \times 4\) matrix <code>nt</code> via <code>reconstruct_visit_matrix</code> and merging with <code>cdata</code> yields the visit rate <code>number_of_visits</code> for every recreation area, activity pattern, and time segment (<code>result1</code>).</p>
+<hr />
+<h2 id="5-vectorized-expected-visit-duration">5. Vectorized Expected Visit Duration</h2>
+<p>For each of the <code>164,024</code> origin–destination–household–transport–activity combinations in <code>Final_table</code>, <code>acrer</code> computes the <strong>expected visiting duration</strong> (in minutes) based on available time after round-trip travel and daily monetary budget constraints:</p>
+<ol>
+<li><strong>Available Activity Time</strong>:</li>
+</ol>
+<div class="math-block">\[\text{available\_time} = \text{Time\_available\_per\_time\_segment} - 2 \times \text{transport\_travel\_time\_total}\]</div>
+<ol>
+<li><strong>Budget-Constrained Maximum Duration</strong>:</li>
+</ol>
+<div class="math-block">\[\text{max\_dur\_costs} = \begin{cases} \text{available\_time}, & \text{if } \text{personal\_costs} = 0 \\ \dfrac{60 \times (\text{maximum\_budget\_per\_day} - \text{travel\_costs})}{\text{personal\_costs}}, & \text{otherwise} \end{cases}\]</div>
+<ol>
+<li><strong>Effective Feasible Interval \([d_{\min}, d_{\max}]\)</strong>:</li>
+</ol>
+<div class="math-block">\[d_{\min} = \max(\text{maxduration}, d_{\min,\text{abs}}), \qquad d_{\max} = \min(\text{available\_time}, \min(d_{\max,\text{abs}}, \text{max\_dur\_costs}))\]</div>
+<ol>
+<li><strong>Expected Visit Duration (<code>acrer.expected_visit_duration</code>)</strong>:</li>
+</ol>
+<p>Vectorized evaluation over \([d_{\min,\text{abs}}, d_{\max,\text{abs}}]\) and \([d_{\min}, d_{\max}]\) in <code>duration.py</code> computes all <code>164,024</code> rows in <strong>< 10 ms</strong>. Merging with <code>result1</code> and filtering for <code>number_of_visits &gt; 1e-6</code> and <code>expected_visiting_duration &gt; 0</code> produces the master dataset <strong><code>fdata20</code></strong> (<strong><code>140,547</code> records × <code>13</code> columns</strong>).</p>
+<hr />
+<h2 id="6-simulation-results-pivot-tables-and-interactive-maps">6. Simulation Results, Pivot Tables, and Interactive Maps</h2>
+<h3 id="61-running-the-complete-simulation">6.1 Running the Complete Simulation</h3>
+<pre class="code-block"><code class="language-python">import acrer
+
+results = acrer.run_acrer_model(output_dir=&quot;output&quot;)
+fdata20 = results[&quot;fdata20&quot;]
+print(f&quot;Simulated records: {len(fdata20):,}&quot;)
+print(f&quot;Total annual visits: {fdata20[&#x27;number_of_visits&#x27;].sum():,.2f}&quot;)
+print(f&quot;Mean expected visit duration: {fdata20[&#x27;expected_visiting_duration&#x27;].mean():.2f} min&quot;)</code></pre>
+<h3 id="62-summary-pivot-tables-pivotcsv-pivot6csv">6.2 Summary Pivot Tables (<code>pivot.csv</code> – <code>pivot6.csv</code>)</h3>
+<p><code>run_acrer_model</code> automatically generates 7 summary pivot tables (saved as CSVs in <code>output/</code>, interactive HTML tables in <code>output/HTML/</code>, and sheets in <code>output/acrer_pivot_results.xlsx</code>):</p>
+<ol>
+<li><strong><code>pivot</code></strong> (<code>generate_pivot</code>): Mean distance, fuel cost, activity cost, expected visiting duration, and number of visits by <code>(recreation_areas, transport_type_definition)</code> across all 9 zip codes.</li>
+<li><strong><code>pivot1</code></strong> (<code>percent_GT_NV_pivot</code>): Percentage of Grand Total number of visits (<code>% of All</code>).</li>
+<li><strong><code>pivot2</code></strong> (<code>percent_NV_zip_code</code>): Percentage of column total number of visits per zip code.</li>
+<li><strong><code>pivot3</code></strong> (<code>percent_GT_EVD_pivot</code>): Percentage of Grand Total expected visiting duration.</li>
+<li><strong><code>pivot4</code></strong> (<code>percent_NV_Recr</code>): Row-wise zip code percentage of number of visits per recreation area.</li>
+<li><strong><code>pivot5</code></strong> (<code>percent_EVD_zip_code</code>): Percentage of column total expected visiting duration per zip code.</li>
+<li><strong><code>pivot6</code></strong> (<code>percent_EVD_Recr</code>): Row-wise zip code percentage of expected visiting duration per recreation area.</li>
+</ol>
+<h4 id="key-findings-from-the-wageningen-simulation">Key Findings from the Wageningen Simulation</h4>
+<ul>
+<li><strong>Top 4 Most Visited Recreation Areas (<code>pivot1</code>)</strong>:</li>
+</ul>
+<ol>
+<li><strong>Arboretum Belmonte</strong>: <code>17.37%</code> of total visits</li>
+<li><strong>Arboretum de Dreijen</strong>: <code>16.96%</code> of total visits</li>
+<li><strong>Uitwaarden Wageningen</strong>: <code>16.35%</code> of total visits</li>
+<li><strong>Wageningen Berg en Bergpad</strong>: <code>15.96%</code> of total visits</li>
+</ol>
+<ul>
+<li><strong>Top 4 Areas by Share of Total Expected Visiting Duration (<code>pivot3</code>)</strong>:</li>
+</ul>
+<ol>
+<li><strong>Wageningen Berg en Bergpad</strong>: <code>7.60%</code></li>
+<li><strong>Arboretum Belmonte</strong>: <code>6.80%</code></li>
+<li><strong>Arboretum de Dreijen</strong>: <code>6.70%</code></li>
+<li><strong>Uitwaarden Wageningen</strong>: <code>6.56%</code></li>
+</ol>
+<ul>
+<li><strong>Comparison of the Two Regional Zoos (<code>pivot</code>, <code>pivot1</code>, <code>pivot3</code>)</strong>:</li>
+<li><strong>Burgers' Zoo (Arnhem)</strong>: Mean visit rate = <code>0.32</code> (<code>0.50%</code> of all visits), mean expected visiting duration = <code>77.86 min</code> (<code>0.30%</code> of total duration).</li>
+<li><strong>Ouwehands Dierenpark (Rhenen)</strong>: Mean visit rate = <code>0.03</code> (<code>0.22%</code> of all visits), mean expected visiting duration = <code>79.45 min</code> (<code>1.62%</code> of total duration).</li>
+</ul>
+<h3 id="63-interactive-mapview-maps">6.3 Interactive <code>mapview</code> Maps</h3>
+<p>The package generates two interactive Leaflet/OpenStreetMap HTML maps (saved in <code>output/HTML/</code>):</p>
+<ol>
+<li><strong><code>zip_codes_map.html</code></strong> (<code>acrer.map_zip_codes()</code>): Displays the 9 Wageningen postal codes (<code>6701</code>–<code>6709</code>) colored with the Viridis palette, labeled by neighborhood name (<code>Centrum</code>, <code>Nude/Wageningen-West</code>, <code>Wageningen-Hoog</code>, etc.).</li>
+<li><strong><code>recreation_areas_map.html</code></strong> (<code>acrer.map_recreation_areas()</code>): Displays all 33 recreation areas around Wageningen with hover tooltips, click attribute popups (showing <code>RecrID</code>, coordinates, area type, entrance fees, and parking prices), layer switcher, and interactive zoom-to-feature legend.</li>
+</ol>
+<pre class="code-block"><code class="language-python"># Generate both maps (and optionally open them in the browser)
+maps = acrer.generate_maps(output_dir=&quot;output/HTML&quot;, open_browser=False)</code></pre>
+<hr />
+<h2 id="7-adapting-the-model-to-a-new-city-or-region">7. Adapting the Model to a New City or Region</h2>
+<p>To apply <code>acrer</code> to a new municipality or updated recreation dataset:</p>
+<ol>
+<li>Edit the 14 CSV files in <code>data/basic_tables/</code> (keeping the same column names), such as:</li>
+</ol>
+<ul>
+<li><code>zip_code_coordinates.csv</code> (new origin postal codes and coordinates)</li>
+<li><code>Table_2_RecrID_type_coordinates_prices.csv</code> (new destination recreation areas, coordinates, and prices)</li>
+<li><code>Table_9_zip_code_RecrID_distances.csv</code> (origin–destination distances and travel times per transport mode)</li>
+</ul>
+<ol>
+<li>Run <code>acrer.run_acrer_model(basic_tables_dir=&quot;data/basic_tables&quot;, output_dir=&quot;output&quot;)</code>. Both the simulation results and the two interactive maps will automatically reflect your updated tables.</li>
+</ol>
+<hr />
+<h2 id="8-references">8. References</h2>
+<ul>
+<li><strong>Bervaes, J.C.A.M., H.J.J. Kroon, G.F.P. Martakis, & D.C. van der Werf (1996).</strong> <em>Een model voor het gebruik van de groene ruimte in stadslandschappen (Fase I).</em> IBN-rapport 246. DLO-Instituut voor Bos- en Natuuronderzoek, Wageningen, 100 p.</li>
+<li><strong>Bervaes, J.C.A.M., D.C. van der Werf, G.F.P. Martakis, & A. Griffioen (1999).</strong> <em>Strandrecreatie op de landaanwinning en de stranden in de omgeving.</em></li>
+<li><strong>Goldfarb, D., & A. Idnani (1983).</strong> A numerically stable dual method for solving strictly convex quadratic programs. <em>Mathematical Programming</em>, 27, 1–33.</li>
+<li><strong>Vanderbei, R.J., M.S. Meketon, & B.A. Freedman (1986).</strong> A modification of Karmarkar's linear programming algorithm. <em>Algorithmica</em>, 1, 395–407.</li>
+</ul>
+<hr />
+<h2 id="appendix-a-the-14-basic-input-tables-databasic_tables">Appendix A: The 14 Basic Input Tables (<code>data/basic_tables/</code>)</h2>
+<div class="table-wrap"><table class="vignette-table">
+<thead><tr>
+<th style="text-align:center">#</th>
+<th style="text-align:left">Table Name</th>
+<th style="text-align:center">Rows × Cols</th>
+<th style="text-align:left">Primary Key(s)</th>
+<th style="text-align:left">Description</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left"><code>Table_10_hgpId_activity_time</code></td>
+<td style="text-align:center">260 × 10</td>
+<td style="text-align:left"><code>hgpID</code>, <code>activity_pattern</code></td>
+<td style="text-align:left">Min/max annual frequency and stay duration (min) per activity pattern</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left"><code>Table_14_hgpID_groups_types</code></td>
+<td style="text-align:center">52 × 12</td>
+<td style="text-align:left"><code>hgpID</code></td>
+<td style="text-align:left">Household types, group types, adult/child ages, and dog ownership</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left"><code>Table_15_Transport_Type_costs</code></td>
+<td style="text-align:center">3 × 11</td>
+<td style="text-align:left"><code>transport_type_ID</code></td>
+<td style="text-align:left">Transport modes (on foot, bicycle, car), speeds, distance limits & costs</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left"><code>Table_16_hgpID_min_max_budgets</code></td>
+<td style="text-align:center">52 × 11</td>
+<td style="text-align:left"><code>hgpID</code></td>
+<td style="text-align:left">Annual and daily maximum recreation budgets per household group</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left"><code>Table_2_RecrID_type_coordinates_prices</code></td>
+<td style="text-align:center">33 × 10</td>
+<td style="text-align:left"><code>RecrID</code></td>
+<td style="text-align:left">Recreation area names, coordinates (lat/lon), types, entrance & parking prices</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left"><code>Table_3_RecrID_activity_pattern</code></td>
+<td style="text-align:center">221 × 17</td>
+<td style="text-align:left"><code>RecrID</code>, <code>activity_pattern</code></td>
+<td style="text-align:left">Available activity patterns per recreation area, periods & costs</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:left"><code>Table_5_activities_definition_costs</code></td>
+<td style="text-align:center">10 × 6</td>
+<td style="text-align:left"><code>activity_pattern</code></td>
+<td style="text-align:left">Activity pattern definitions and fixed/hourly/per-person costs</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:left"><code>Table_7_zip_hgpID_budget</code></td>
+<td style="text-align:center">468 × 12</td>
+<td style="text-align:left"><code>zip_code</code>, <code>hgpID</code></td>
+<td style="text-align:left">Distribution and counts of household groups across origin zip codes</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:left"><code>Table_9_zip_code_RecrID_distances</code></td>
+<td style="text-align:center">891 × 8</td>
+<td style="text-align:left"><code>ID_origin_area</code>, <code>RecrID</code></td>
+<td style="text-align:left">Distances (km), travel times (sec), and speeds by zip code, area & mode</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:left"><code>Time_segment_selected</code></td>
+<td style="text-align:center">80 × 5</td>
+<td style="text-align:left"><code>RecrID</code>, <code>Time_segment</code></td>
+<td style="text-align:left">Available days and daily minutes per time segment (<code>1..4</code>)</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:left"><code>hgpID_budget</code></td>
+<td style="text-align:center">52 × 16</td>
+<td style="text-align:left"><code>hgpID</code></td>
+<td style="text-align:left">Consolidated household group demographics and recreation budgets</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:left"><code>hgpID_household_group_types</code></td>
+<td style="text-align:center">52 × 12</td>
+<td style="text-align:left"><code>hgpID</code></td>
+<td style="text-align:left">Household and recreation group classification lookup</td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td style="text-align:left"><code>hgpID_transportID</code></td>
+<td style="text-align:center">124 × 2</td>
+<td style="text-align:left"><code>hgpID</code>, <code>transport_type_ID</code></td>
+<td style="text-align:left">Eligible transport modes per household group</td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td style="text-align:left"><code>zip_code_coordinates</code></td>
+<td style="text-align:center">9 × 3</td>
+<td style="text-align:left"><code>zip_code</code></td>
+<td style="text-align:left">Wageningen 4-digit postal codes (<code>6701</code>–<code>6709</code>) and coordinates</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="appendix-b-python-dependencies-solve_qp-example">Appendix B: Python Dependencies & <code>solve_qp</code> Example</h2>
+<h3 id="required-python-packages">Required Python Packages</h3>
+<ul>
+<li><strong><code>numpy</code></strong> (<code>&gt;= 1.20.0</code>): Matrix algebra, active-set KKT solver, interior point LP solver, and vectorized duration integrals.</li>
+<li><strong><code>pandas</code></strong> (<code>&gt;= 1.5.0</code>): Relational table manipulation, cross-tabulation, and pivot table generation.</li>
+<li><strong><code>scipy</code></strong> (<code>&gt;= 1.9.0</code>): Numerical optimization utilities and fallback solvers.</li>
+<li><strong><code>openpyxl</code></strong> (<code>&gt;= 3.0.0</code>): Multi-sheet Excel export (<code>acrer_pivot_results.xlsx</code>, <code>Basic_Tables.xlsx</code>).</li>
+<li><strong><code>sqlite3</code></strong> (Python standard library): In-memory and file-based relational SQL query execution.</li>
+</ul>
+<h3 id="example-solving-a-constrained-quadratic-program-with-acrersolve_qp">Example: Solving a Constrained Quadratic Program with <code>acrer.solve_qp</code></h3>
+<p>Minimize:</p>
+<div class="math-block">\[z = x_1 - 2x_2 + 4x_3 + x_1^2 + 2x_2^2 + 3x_3^2 + x_1 x_3\]</div>
+<p>subject to:</p>
+<div class="math-block">\[
+\begin{aligned}
+2x_1 + 3x_2 + 4x_3 &= 5 && \text{(1 equality constraint: } \text{meq} = 1\text{)} \\
+-3x_1 - 4x_2 + 2x_3 &\ge -10 && \text{(inequality)} \\
+-3x_1 + 2x_2 + x_3 &\ge 2 && \text{(inequality)} \\
+0 \le x_1 \le 5,\;\; 1 \le x_2 &\le 5,\;\; 0 \le x_3 \le 5 && \text{(lower & upper bounds)}
+\end{aligned}
+\]</div>
+<pre class="code-block"><code class="language-python">import numpy as np
+import acrer
+
+Dmat = np.array([
+    [2.0, 0.0, 1.0],
+    [0.0, 4.0, 0.0],
+    [1.0, 0.0, 6.0],
+])
+dvec = np.array([-1.0, 2.0, -4.0])
+
+# Constraint rows (transposed to 3 x 9 for Amat^T x &gt;= bvec)
+A_rows = np.array([
+    [ 2.0,  3.0,  4.0],  # equality: 2*x1 + 3*x2 + 4*x3 = 5
+    [-3.0, -4.0,  2.0],  # &gt;= -10
+    [-3.0,  2.0,  1.0],  # &gt;= 2
+    [ 1.0,  0.0,  0.0],  # x1 &gt;= 0
+    [ 0.0,  1.0,  0.0],  # x2 &gt;= 1
+    [ 0.0,  0.0,  1.0],  # x3 &gt;= 0
+    [-1.0,  0.0,  0.0],  # -x1 &gt;= -5
+    [ 0.0, -1.0,  0.0],  # -x2 &gt;= -5
+    [ 0.0,  0.0, -1.0],  # -x3 &gt;= -5
+])
+Amat = A_rows.T
+bvec = np.array([5.0, -10.0, 2.0, 0.0, 1.0, 0.0, -5.0, -5.0, -5.0])
+
+sol = acrer.solve_qp(Dmat, dvec, Amat, bvec, meq=1)
+print(&quot;Optimal solution:&quot;, np.round(sol[&quot;solution&quot;], 8))
+# [0.29045402, 1.41327125, 0.04481956]
+print(&quot;Objective value:&quot;, round(sol[&quot;value&quot;], 6))
+# 1.741269
+print(&quot;Unconstrained solution:&quot;, np.round(sol[&quot;unconstrained_solution&quot;], 7))
+# [-0.1818182, 0.5, -0.6363636]</code></pre>
+  </main>
+</div>
+</body>
+</html>
