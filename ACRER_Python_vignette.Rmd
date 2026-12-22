@@ -1,0 +1,186 @@
+---
+title: "Accessibility Model for Urban Recreation (`acrer` Python Vignette)"
+author: "G. Martakis"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    number_sections: true
+    theme: united
+    highlight: tango
+  pdf_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+vignette: >
+  %\VignetteIndexEntry{ACRER Python Vignette}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+The **ACRER** model (*Accessibility for Recreation*) is based on the original **ACRE** model developed in 1995 by J.C.A.M. Bervaes, H.J.J. Kroon, G.F.P. Martakis, and D.C. van der Werf (Bervaes *et al.*, 1996, 1999). It uses **Quadratic Programming (QP)** and **Interior Point Linear Programming (LP)** optimization to simulate how household recreation groups distributed across urban origin postal codes (**zip codes**) allocate trips across surrounding **recreation areas** (forests, nature reserves, parks, and sights) using three transport modes: **on foot**, **by bicycle**, or **by car**.
+
+The Python package **`acrer`** is a standalone, pure-Python implementation of the R `ACRER` package. It requires no R runtime, bundles the complete Wageningen relational dataset (both as a SQLite database and as 14 human-editable CSV tables in `data/basic_tables/`), vectorizes the expected visit duration integral in NumPy, and produces identical numerical results, summary pivot tables, and interactive `mapview`-style Leaflet maps.
+
+---
+
+# Package Architecture
+
+The Python package (`src/acrer/`) consists of modular components mirroring the R scripts in `ACRER`:
+
+1. **`acrer.simulation` (`simulation.py`)**: Main simulation workflow (`run_acrer_model` / `run_Acrer_model`), corresponding to `Wageningen_SQLite_2023.R`.
+2. **`acrer.queries` (`queries.py`, `queries_sql.py`)**: Manages the 14 Basic Tables (`load_basic_tables`, `save_basic_tables`) and executes the 13 relational SQL queries (`Run_Queries` / `run_queries`).
+3. **`acrer.crosstab` (`crosstab.py`)**: Dynamic binary incidence matrix classification (`crosstab`, `NGroup0`–`NGroup4`), corresponding to `crosstab_E.R`.
+4. **`acrer.combinations` (`combinations.py`)**: Binary combination matrix generator (`combinations`) and row replication (`rep_row`).
+5. **`acrer.optimization` (`optimization.py`)**: Goldfarb–Idnani active-set QP solver (`solve_qp`) and Vanderbei projected-gradient LP solver (`interior_point`).
+6. **`acrer.duration` (`duration.py`)**: Vectorized expected visit duration integral (`expected_visit_duration`).
+7. **`acrer.pivots` (`pivots.py`) & `acrer.maps` (`maps.py`)**: Generates the 7 summary pivot tables (`pivot.csv`–`pivot6.csv`) and the 2 interactive Leaflet HTML maps (`zip_codes_map.html`, `recreation_areas_map.html`).
+
+---
+
+# Basic Tables, SQL Queries, and Complete Tables
+
+The bundled Wageningen dataset models **9 four-digit origin zip codes** (`6701`–`6709`), **33 destination recreation areas** within ~37 km of Wageningen, **52 household/group types (`hgpID`)**, **10 activity patterns**, **3 transport modes**, and **4 time segments**.
+
+All **14 Basic Input Tables** (`dataset1`) are stored as editable CSV files in `data/basic_tables/` and can be loaded and combined with the 13 SQL queries using `acrer.load_basic_tables()` and `acrer.Run_Queries()`:
+
+```{python eval=FALSE}
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path("..").resolve() / "src"))
+import acrer
+
+# 1. Load the 14 Basic Input Tables
+dataset1 = acrer.load_basic_tables("../data/basic_tables")
+
+# 2. Execute the 13 SQL Queries to produce the Complete Tables
+final_table, data, act_info, time_info = acrer.Run_Queries(dataset1)
+print("Final_table:", final_table.shape)  # (164024, 62)
+print("data:", data.shape)                # (1092, 4)
+print(act_info)
+print(time_info)
+```
+
+From `Final_table` (`164,024` records $\times$ `62` columns), SQL aggregation produces `data` (`1,092` records), **`ActInfo`** (Table 1), and **`TimeInfo`** (Table 2):
+
+| `activity_pattern` | `maximum_number_of_times_per_activity` |
+| :---: | :---: |
+| 1 | 32.91 |
+| 2 | 56.24 |
+| 3 | 50.14 |
+| 4 | 46.65 |
+| 5 | 38.55 |
+| 6 | 34.03 |
+| 7 | 49.88 |
+| 8 | 44.07 |
+| 9 | 52.56 |
+| 10 | 38.69 |
+
+: Table 1: `ActInfo` (Average Maximum Visits per Activity Pattern)
+
+| `Time_segment` | `AvgOfnumber_available_per_time_segment` (`NumberAvail`) |
+| :---: | :---: |
+| 1 | 15.00 |
+| 2 | 10.00 |
+| 3 | 4.90 |
+| 4 | 3.00 |
+
+: Table 2: `TimeInfo` (Available Days per Time Segment)
+
+---
+
+# Optimization Process
+
+## Cross-Tabulation (`crosstab`) and Design Matrices
+
+1. **Mode A (`groupsRecr_at`)**: Grouping `data` (`1,092` rows) by `(RecrID, activity_pattern, Time_segment)` gives **`cdata`** (`515` rows). Calling `acrer.crosstab()` on `RecrID` vs. `(activity_pattern, Time_segment)` constructs a $33 \times 35$ presence matrix and classifies the 33 recreation areas into **10 groups (`groupsRecr_at`)**.
+2. **Mode B (`groupsRecr_act_ts`)**: Grouping `cdata` by `(groupsRecr_at, activity_pattern, Time_segment)` gives **`data2`** (`133` rows). Calling `acrer.crosstab()` on `(groupsRecr_at, activity_pattern)` vs. `Time_segment` builds a $48 \times 4$ presence matrix (`Table`) and classifies the 48 units into **3 time-segment presence profiles (`groupsRecr_act_ts` = 4, 1, 37)**, summarized in **`data3b`** ($48 \times 4$) and **`data7`** (Table 3):
+
+| Row | `groupsRecr_act_ts` | Segment 1 | Segment 2 | Segment 3 | Segment 4 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 4 | 1 | 1 | 1 | 1 |
+| 2 | 1 | 1 | 1 | 0 | 0 |
+| 3 | 37 | 0 | 0 | 1 | 1 |
+
+: Table 3: `data7` (Time-Segment Presence Profiles)
+
+Multiplying the $9 \times 3$ combination matrix $\mathbf{c}_3$ with $\mathbf{data}_8$ ($3 \times 4$) gives the boolean matrix $\mathbf{p} = (\mathbf{c}_3 \cdot \mathbf{data}_8) > 0$ ($9 \times 4$) and the vector $\mathbf{timeMax} = \mathbf{p} \cdot \mathbf{NumberAvail}$ ($9 \times 1$, with values `32.90` for rows 1–7 and `25.00` for rows 8–9).
+
+## Quadratic Programming (`solve_qp`) and Linear Programming (`interior_point`)
+
+1. **Quadratic Programming (`acrer.solve_qp`)**:
+   Solves the strictly convex Quadratic Programming problem (Goldfarb & Idnani, 1983):
+   $$\min_{\mathbf{x}} \left( -\mathbf{d}^T \mathbf{x} + \frac{1}{2} \mathbf{x}^T \mathbf{D} \mathbf{x} \right) \quad \text{subject to} \quad \mathbf{A}^T \mathbf{x} \ge \mathbf{b}_0$$
+   where $\mathbf{D} = \frac{1}{2}(\mathbf{m}_1 + \mathbf{m}_2 + \mathbf{m}_3 + \mathbf{m}_4 + \mathbf{m}_5)$ is the $48 \times 48$ Hessian matrix spreading visits across locations and matching activity demand proportions, producing `qp_solution` (`n_sol`, $48 \times 1$).
+2. **Interior Point LP (`acrer.interior_point`)**:
+   Distributes the 48 unit visit totals across the **133 active `(unit, Time_segment)` cells** by solving:
+   $$\max_{\mathbf{x} \ge \mathbf{0}} \mathbf{c}^T \mathbf{x} \quad \text{subject to} \quad \mathbf{M}\mathbf{x} \le \mathbf{b}_M$$
+   using the Vanderbei, Meketon & Freedman (1986) interior point method (`linear_solution`, $133 \times 1$), and reconstructs the $48 \times 4$ visit matrix `nt`.
+
+## Vectorized Expected Visit Duration (`expected_visit_duration`)
+
+For each row in `Final_table` (`164,024` rows), `acrer.expected_visit_duration` evaluates the feasible stay duration interval $[d_{\min}, d_{\max}]$ bounded by available time after round-trip travel and daily monetary budget. Filtering for positive visits (`number_of_visits > 1e-6`) and positive duration (`expected_visiting_duration > 0`) produces the master dataset **`fdata20`** (**`140,547` records $\times$ `13` columns**).
+
+---
+
+# Results, Pivot Tables, and Interactive Maps
+
+```{python eval=FALSE}
+results = acrer.run_acrer_model(output_dir="../output")
+fdata20 = results["fdata20"]
+print(results["pivot1"].head(10))
+```
+
+## Summary of Wageningen Simulation Results
+
+- **Top 4 Recreation Areas by Number of Visits (`pivot1.csv`)**:
+  1. **Arboretum Belmonte**: `17.37%`
+  2. **Arboretum de Dreijen**: `16.96%`
+  3. **Uitwaarden Wageningen**: `16.35%`
+  4. **Wageningen Berg en Bergpad**: `15.96%`
+- **Top 4 Recreation Areas by Expected Visiting Duration (`pivot3.csv`)**:
+  1. **Wageningen Berg en Bergpad**: `7.60%`
+  2. **Arboretum Belmonte**: `6.80%`
+  3. **Arboretum de Dreijen**: `6.70%`
+  4. **Uitwaarden Wageningen**: `6.56%`
+- **Comparison of the Two Zoos (`Burgers zoo` vs. `Ouwehands Dierenpark Rhenen`)**:
+  - **Burgers' Zoo**: Mean visits = `0.32` (`0.50%` of all visits), mean expected duration = `77.86 min` (`0.30%` of total duration).
+  - **Ouwehands Dierenpark Rhenen**: Mean visits = `0.03` (`0.22%` of all visits), mean expected duration = `79.45 min` (`1.62%` of total duration).
+
+## Interactive `mapview` Maps & HTML Table Viewers
+
+Running `acrer.run_acrer_model()` generates:
+- **`output/HTML/zip_codes_map.html`**: Interactive Leaflet map of the 9 Wageningen zip codes (`6701`–`6709`).
+- **`output/HTML/recreation_areas_map.html`**: Interactive Leaflet map of the 33 destination recreation areas.
+- **`output/HTML/Basic_Tables.html`** & **`output/HTML/SQL_created_tables.html`**: Interactive browser viewers for all 14 Basic Input Tables and the SQL-created Complete Tables.
+
+---
+
+# Appendix: The 14 Basic Input Tables (`data/basic_tables/`)
+
+1. **`Table_10_hgpId_activity_time`** (`260 x 10`): Min/max annual frequency and stay duration (min) per activity.
+2. **`Table_14_hgpID_groups_types`** (`52 x 12`): Household types, group types, adult/child ages, and dog ownership.
+3. **`Table_15_Transport_Type_costs`** (`3 x 11`): Transport modes (on foot, bicycle, car), speeds, distance limits & costs.
+4. **`Table_16_hgpID_min_max_budgets`** (`52 x 11`): Annual and daily maximum recreation budgets per `hgpID`.
+5. **`Table_2_RecrID_type_coordinates_prices`** (`33 x 10`): Recreation area names, coordinates, types, entrance & parking prices.
+6. **`Table_3_RecrID_activity_pattern`** (`221 x 17`): Activity patterns offered at each recreation area.
+7. **`Table_5_activities_definition_costs`** (`10 x 6`): Activity pattern definitions and fixed/hourly/per-person costs.
+8. **`Table_7_zip_hgpID_budget`** (`468 x 12`): Distribution of household groups across origin zip codes.
+9. **`Table_9_zip_code_RecrID_distances`** (`891 x 8`): Distances (km), travel times (sec), and speeds by zip code, area & mode.
+10. **`Time_segment_selected`** (`80 x 5`): Available days and daily minutes per time segment (`1..4`).
+11. **`hgpID_budget`** (`52 x 16`): Consolidated household group demographics and budgets.
+12. **`hgpID_household_group_types`** (`52 x 12`): Household group classification lookup.
+13. **`hgpID_transportID`** (`124 x 2`): Eligible transport modes per `hgpID`.
+14. **`zip_code_coordinates`** (`9 x 3`): Origin postal codes (`6701`–`6709`) and coordinates (`Latitude`, `Longitude`).
+
