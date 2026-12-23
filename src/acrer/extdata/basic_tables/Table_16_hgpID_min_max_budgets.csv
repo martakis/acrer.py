@@ -1,0 +1,53 @@
+hgpID,household_types,household_types_definition,group_types,group_types_definition,number_of_children,number_of_persons,household_types_budget_per_year,maximum_budget_per_day,maximum_budget_per_year,Year
+1,1,single < 45 years old without children,1,single adult,0,1,1250,250,1250,2023
+2,1,single < 45 years old without children,2,single adult with a car,0,1,1250,250,1250,2023
+3,1,single < 45 years old without children,3,single adult with a dog,0,1,1250,250,1250,2023
+4,1,single < 45 years old without children,4,single adult with a dog and with a car,0,1,1250,250,1250,2023
+5,2,single > 45 years old without children,1,single adult,0,1,1250,250,1250,2023
+6,2,single > 45 years old without children,2,single adult with a car,0,1,1250,250,1250,2023
+7,2,single > 45 years old without children,3,single adult with a dog,0,1,1250,250,1250,2023
+8,2,single > 45 years old without children,4,single adult with a dog and with a car,0,1,1250,250,1250,2023
+9,3,single with two children and < 6 years old,9,single child,2,1,1433,30,1433,2023
+10,3,single with two children and < 6 years old,10,single child with a dog,2,1,1433,30,1433,2023
+11,3,single with two children and < 6 years old,11,adult with children,2,3,1433,287,1433,2023
+12,3,single with two children and < 6 years old,12,adult with children and with a car,2,3,1433,287,1433,2023
+13,3,single with two children and < 6 years old,13,adult with children and with a dog ,2,3,1433,287,1433,2023
+14,3,single with two children and < 6 years old,14,adult with children and with a dog and with a car,2,3,1433,287,1433,2023
+15,4,single with two children and 6-12 years old,9,single child,2,1,1481,30,1481,2023
+16,4,single with two children and 6-12 years old,10,single child with a dog,2,1,1481,30,1481,2023
+17,4,single with two children and 6-12 years old,11,adult with children,2,3,1481,296,1481,2023
+18,4,single with two children and 6-12 years old,12,adult with children and with a car,2,3,1481,296,1481,2023
+19,4,single with two children and 6-12 years old,13,adult with children and with a dog,2,3,1481,296,1481,2023
+20,4,single with two children and 6-12 years old,14,adult with children and with a dog and with a car,2,3,1481,296,1481,2023
+21,5,single with two children and >12 years old,9,single child,2,1,1672,30,1672,2023
+22,5,single with two children and >12 years old,10,single child with a dog,2,1,1672,30,1672,2023
+23,5,single with two children and >12 years old,11,adult with children,2,3,1672,334,1672,2023
+24,5,single with two children and >12 years old,12,adult with children and with a car,2,3,1672,334,1672,2023
+25,5,single with two children and >12 years old,13,adult with children and with a dog,2,3,1672,334,1672,2023
+26,5,single with two children and >12 years old,14,adult with children and with a dog and with a car,2,3,1672,334,1672,2023
+27,6,couple < 45 years old without children,5,adults  without children,0,2,5017,1003,5017,2023
+28,6,couple < 45 years old without children,6,adults  without children wit a dog,0,2,5017,1003,5017,2023
+29,6,couple < 45 years old without children,7,adults  without children and with a car,0,2,5017,1003,5017,2023
+30,6,couple < 45 years old without children,8,adults  without children and with a dog and with a car,0,2,5017,1003,5017,2023
+31,7,couple > 45 years old without children,5,adults  without children,0,2,3583,717,3583,2023
+32,7,couple > 45 years old without children,6,adults  without children wit a dog,0,2,3583,717,3583,2023
+33,7,couple > 45 years old without children,7,adults  without children and with a car,0,2,3583,717,3583,2023
+34,7,couple > 45 years old without children,8,adults  without children and with a dog and with a car,0,2,3583,717,3583,2023
+35,8,couple with two children and < 6 years old,9,single child,2,1,6689,30,6689,2023
+36,8,couple with two children and < 6 years old,10,single child with a dog,2,1,6689,30,6689,2023
+37,8,couple with two children and < 6 years old,15,adults with children,2,4,6689,1338,6689,2023
+38,8,couple with two children and < 6 years old,16,adults with children and with a car,2,4,6689,1338,6689,2023
+39,8,couple with two children and < 6 years old,17,adults with children and with a dog,2,4,6689,1338,6689,2023
+40,8,couple with two children and < 6 years old,18,adults with children and with a dog and with a car,2,4,6689,1338,6689,2023
+41,9,couple with two children and 6-12 years old,9,single child,2,1,5781,30,5781,2023
+42,9,couple with two children and 6-12 years old,10,single child with a dog,2,1,5781,30,5781,2023
+43,9,couple with two children and 6-12 years old,15,adults with children,2,4,5781,1156,5781,2023
+44,9,couple with two children and 6-12 years old,16,adults with children and with a car,2,4,5781,1156,5781,2023
+45,9,couple with two children and 6-12 years old,17,adults with children and with a dog,2,4,5781,1156,5781,2023
+46,9,couple with two children and 6-12 years old,18,adults with children and with a dog and with a car,2,4,5781,1156,5781,2023
+47,10,couple with two children and >12 years old,9,single child,2,1,5017,30,5017,2023
+48,10,couple with two children and >12 years old,10,single child with a dog,2,1,5017,30,5017,2023
+49,10,couple with two children and >12 years old,15,adults with children,2,4,5017,1003,5017,2023
+50,10,couple with two children and >12 years old,16,adults with children and with a car,2,4,5017,1003,5017,2023
+51,10,couple with two children and >12 years old,17,adults with children and with a dog,2,4,5017,1003,5017,2023
+52,10,couple with two children and >12 years old,18,adults with children and with a dog and with a car,2,4,5017,1003,5017,2023

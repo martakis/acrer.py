@@ -1,0 +1,53 @@
+hgpID,household_types,household_types_definition,number_of_adults,age_of_adults,group_types,group_types_definition,number_of_children,dog,number_of_groups,number_of_persons,age_of_the_child
+1,1,single < 45 years old without children,1,<45,1,single adult,0,0,1,1,
+2,1,single < 45 years old without children,1,<45,2,single adult with a car,0,0,1,1,
+3,1,single < 45 years old without children,1,<45,3,single adult with a dog,0,1,1,1,
+4,1,single < 45 years old without children,1,<45,4,single adult with a dog and with a car,0,1,1,1,
+5,2,single > 45 years old without children,1,>45,1,single adult,0,0,1,1,
+6,2,single > 45 years old without children,1,>45,2,single adult with a car,0,0,1,1,
+7,2,single > 45 years old without children,1,>45,3,single adult with a dog,0,1,1,1,
+8,2,single > 45 years old without children,1,>45,4,single adult with a dog and with a car,0,1,1,1,
+9,3,single with two children and < 6 years old,1,,9,single child,2,0,2,1,<6
+10,3,single with two children and < 6 years old,1,,10,single child with a dog,2,1,2,1,<6
+11,3,single with two children and < 6 years old,1,,11,adult with children,2,0,1,3,<6
+12,3,single with two children and < 6 years old,1,,12,adult with children and with a car,2,0,1,3,<6
+13,3,single with two children and < 6 years old,1,,13,adult with children and with a dog ,2,1,1,3,<6
+14,3,single with two children and < 6 years old,1,,14,adult with children and with a dog and with a car,2,1,1,3,<6
+15,4,single with two children and 6-12 years old,1,,9,single child,2,0,2,1,6-12
+16,4,single with two children and 6-12 years old,1,,10,single child with a dog,2,1,2,1,6-12
+17,4,single with two children and 6-12 years old,1,,11,adult with children,2,0,1,3,6-12
+18,4,single with two children and 6-12 years old,1,,12,adult with children and with a car,2,0,1,3,6-12
+19,4,single with two children and 6-12 years old,1,,13,adult with children and with a dog,2,1,1,3,6-12
+20,4,single with two children and 6-12 years old,1,,14,adult with children and with a dog and with a car,2,1,1,3,6-12
+21,5,single with two children and >12 years old,1,,9,single child,2,0,2,1,>12
+22,5,single with two children and >12 years old,1,,10,single child with a dog,2,1,2,1,>12
+23,5,single with two children and >12 years old,1,,11,adult with children,2,0,1,3,>12
+24,5,single with two children and >12 years old,1,,12,adult with children and with a car,2,0,1,3,>12
+25,5,single with two children and >12 years old,1,,13,adult with children and with a dog,2,1,1,3,>12
+26,5,single with two children and >12 years old,1,,14,adult with children and with a dog and with a car,2,1,1,3,>12
+27,6,couple < 45 years old without children,2,<45,5,adults  without children,0,0,1,2,
+28,6,couple < 45 years old without children,2,<45,6,adults  without children wit a dog,0,1,1,2,
+29,6,couple < 45 years old without children,2,<45,7,adults  without children and with a car,0,0,1,2,
+30,6,couple < 45 years old without children,2,<45,8,adults  without children and with a dog and with a car,0,1,1,2,
+31,7,couple > 45 years old without children,2,>45,5,adults  without children,0,0,1,2,
+32,7,couple > 45 years old without children,2,>45,6,adults  without children wit a dog,0,1,1,2,
+33,7,couple > 45 years old without children,2,>45,7,adults  without children and with a car,0,0,1,2,
+34,7,couple > 45 years old without children,2,>45,8,adults  without children and with a dog and with a car,0,1,1,2,
+35,8,couple with two children and < 6 years old,2,,9,single child,2,0,2,1,<6
+36,8,couple with two children and < 6 years old,2,,10,single child with a dog,2,1,2,1,<6
+37,8,couple with two children and < 6 years old,2,,15,adults with children,2,0,1,4,<6
+38,8,couple with two children and < 6 years old,2,,16,adults with children and with a car,2,0,1,4,<6
+39,8,couple with two children and < 6 years old,2,,17,adults with children and with a dog,2,1,1,4,<6
+40,8,couple with two children and < 6 years old,2,,18,adults with children and with a dog and with a car,2,1,1,4,<6
+41,9,couple with two children and 6-12 years old,2,,9,single child,2,0,2,1,6-12
+42,9,couple with two children and 6-12 years old,2,,10,single child with a dog,2,1,2,1,6-12
+43,9,couple with two children and 6-12 years old,2,,15,adults with children,2,0,1,4,6-12
+44,9,couple with two children and 6-12 years old,2,,16,adults with children and with a car,2,0,1,4,6-12
+45,9,couple with two children and 6-12 years old,2,,17,adults with children and with a dog,2,1,1,4,6-12
+46,9,couple with two children and 6-12 years old,2,,18,adults with children and with a dog and with a car,2,1,1,4,6-12
+47,10,couple with two children and >12 years old,2,,9,single child,2,0,2,1,>12
+48,10,couple with two children and >12 years old,2,,10,single child with a dog,2,1,2,1,>12
+49,10,couple with two children and >12 years old,2,,15,adults with children,2,0,1,4,>12
+50,10,couple with two children and >12 years old,2,,16,adults with children and with a car,2,0,1,4,>12
+51,10,couple with two children and >12 years old,2,,17,adults with children and with a dog,2,1,1,4,>12
+52,10,couple with two children and >12 years old,2,,18,adults with children and with a dog and with a car,2,1,1,4,>12

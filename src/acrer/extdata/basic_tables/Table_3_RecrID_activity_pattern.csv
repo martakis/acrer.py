@@ -1,0 +1,222 @@
+RecrID,activity_pattern,recreation_areas,type_of_recreation_areas,activity_pattern_definition,type_of_recreation_areas_definition,period,fixed_costs_per_activity,costs_per_hour_per_activity,costs_per_person_per_activity,costs_per_hour_and_person_per_activity,Latitude_in_degrees,Longitude_in_degrees,price_of_sights_or_park_per_adult,price_of_sights_or_park_per_child,price_of_sights_or_park_per_dog,price_of_parking
+1,4,Beeldengalerij Het Depot,4,stationary and walking,sights,1,0,0,0,0.5,51.968397,5.675371,0.0,0.0,0.0,0.0
+2,1,Arboretum Belmonte,2,stationary,park,1,0,0,0,1.0,51.966382,5.690661,0.0,0.0,0.0,0.0
+2,2,Arboretum Belmonte,2,walking,park,1,0,0,0,0.0,51.966382,5.690661,0.0,0.0,0.0,0.0
+2,4,Arboretum Belmonte,2,stationary and walking,park,1,0,0,0,0.5,51.966382,5.690661,0.0,0.0,0.0,0.0
+2,6,Arboretum Belmonte,2,stationary and dog,park,1,0,0,0,0.0,51.966382,5.690661,0.0,0.0,0.0,0.0
+2,7,Arboretum Belmonte,2,walking and dog,park,1,0,0,0,0.0,51.966382,5.690661,0.0,0.0,0.0,0.0
+2,9,Arboretum Belmonte,2,stationary and walking and dog,park,1,0,0,0,0.5,51.966382,5.690661,0.0,0.0,0.0,0.0
+3,1,Wageningen Berg en Bergpad,3,stationary,forest/nature_area,1,0,0,0,1.0,51.971111,5.705,0.0,0.0,0.0,0.0
+3,2,Wageningen Berg en Bergpad,3,walking,forest/nature_area,1,0,0,0,0.0,51.971111,5.705,0.0,0.0,0.0,0.0
+3,4,Wageningen Berg en Bergpad,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.971111,5.705,0.0,0.0,0.0,0.0
+3,5,Wageningen Berg en Bergpad,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,51.971111,5.705,0.0,0.0,0.0,0.0
+3,6,Wageningen Berg en Bergpad,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.971111,5.705,0.0,0.0,0.0,0.0
+3,7,Wageningen Berg en Bergpad,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.971111,5.705,0.0,0.0,0.0,0.0
+3,9,Wageningen Berg en Bergpad,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.971111,5.705,0.0,0.0,0.0,0.0
+4,1,Arboretum de Dreijen,2,stationary,park,1,0,0,0,1.0,51.968015,5.677742,0.0,0.0,0.0,0.0
+4,2,Arboretum de Dreijen,2,walking,park,1,0,0,0,0.0,51.968015,5.677742,0.0,0.0,0.0,0.0
+4,4,Arboretum de Dreijen,2,stationary and walking,park,1,0,0,0,0.5,51.968015,5.677742,0.0,0.0,0.0,0.0
+4,6,Arboretum de Dreijen,2,stationary and dog,park,1,0,0,0,0.0,51.968015,5.677742,0.0,0.0,0.0,0.0
+4,7,Arboretum de Dreijen,2,walking and dog,park,1,0,0,0,0.0,51.968015,5.677742,0.0,0.0,0.0,0.0
+4,9,Arboretum de Dreijen,2,stationary and walking and dog,park,1,0,0,0,0.5,51.968015,5.677742,0.0,0.0,0.0,0.0
+5,1,Uitwaarden Wageningen,3,stationary,forest/nature_area,1,0,0,0,1.0,51.970371,5.688236,0.0,0.0,0.0,0.0
+5,2,Uitwaarden Wageningen,3,walking,forest/nature_area,1,0,0,0,0.0,51.970371,5.688236,0.0,0.0,0.0,0.0
+5,4,Uitwaarden Wageningen,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.970371,5.688236,0.0,0.0,0.0,0.0
+5,6,Uitwaarden Wageningen,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.970371,5.688236,0.0,0.0,0.0,0.0
+5,7,Uitwaarden Wageningen,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.970371,5.688236,0.0,0.0,0.0,0.0
+5,9,Uitwaarden Wageningen,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.970371,5.688236,0.0,0.0,0.0,0.0
+6,1,Renkums Beekdal,3,stationary,forest/nature_area,1,0,0,0,1.0,51.986971,5.730068,0.0,0.0,0.0,0.0
+6,2,Renkums Beekdal,3,walking,forest/nature_area,1,0,0,0,0.0,51.986971,5.730068,0.0,0.0,0.0,0.0
+6,4,Renkums Beekdal,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.986971,5.730068,0.0,0.0,0.0,0.0
+6,6,Renkums Beekdal,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.986971,5.730068,0.0,0.0,0.0,0.0
+6,7,Renkums Beekdal,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.986971,5.730068,0.0,0.0,0.0,0.0
+6,9,Renkums Beekdal,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.986971,5.730068,0.0,0.0,0.0,0.0
+7,1,Utrechtse Heuvelrug_Grebbeberg,3,stationary,forest/nature_area,1,0,0,0,1.0,51.953611,5.595,0.0,0.0,0.0,0.0
+7,2,Utrechtse Heuvelrug_Grebbeberg,3,walking,forest/nature_area,1,0,0,0,0.0,51.953611,5.595,0.0,0.0,0.0,0.0
+7,4,Utrechtse Heuvelrug_Grebbeberg,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.953611,5.595,0.0,0.0,0.0,0.0
+7,6,Utrechtse Heuvelrug_Grebbeberg,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.953611,5.595,0.0,0.0,0.0,0.0
+7,7,Utrechtse Heuvelrug_Grebbeberg,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.953611,5.595,0.0,0.0,0.0,0.0
+7,9,Utrechtse Heuvelrug_Grebbeberg,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.953611,5.595,0.0,0.0,0.0,0.0
+8,1,De Blauwe Kamer,3,stationary,forest/nature_area,1,0,0,0,1.0,51.943529,5.615795,0.0,0.0,0.0,0.0
+8,2,De Blauwe Kamer,3,walking,forest/nature_area,1,0,0,0,0.0,51.943529,5.615795,0.0,0.0,0.0,0.0
+8,4,De Blauwe Kamer,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.943529,5.615795,0.0,0.0,0.0,0.0
+8,6,De Blauwe Kamer,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.943529,5.615795,0.0,0.0,0.0,0.0
+8,7,De Blauwe Kamer,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.943529,5.615795,0.0,0.0,0.0,0.0
+8,9,De Blauwe Kamer,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.943529,5.615795,0.0,0.0,0.0,0.0
+9,4,Ouwehands Dierenpark Rhenen,4,stationary and walking,sights,1,0,0,0,0.5,51.957022,5.590217,29.5,26.5,5.5,8.0
+9,7,Ouwehands Dierenpark Rhenen,4,walking and dog,sights,1,0,0,0,0.0,51.957022,5.590217,29.5,26.5,5.5,8.0
+9,9,Ouwehands Dierenpark Rhenen,4,stationary and walking and dog,sights,1,0,0,0,0.5,51.957022,5.590217,29.5,26.5,5.5,8.0
+10,4,Kasteel Doorwerth,4,stationary and walking,sights,1,0,0,0,0.5,51.966753,5.788657,12.0,5.0,0.0,0.0
+11,1,Edese bos,3,stationary,forest/nature_area,1,0,0,0,1.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,2,Edese bos,3,walking,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,3,Edese bos,3,cycling,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,4,Edese bos,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,5,Edese bos,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,6,Edese bos,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,7,Edese bos,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,8,Edese bos,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,9,Edese bos,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.052369,5.688275,0.0,0.0,0.0,0.0
+11,10,Edese bos,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.052369,5.688275,0.0,0.0,0.0,0.0
+12,4,Airborne museum hartenstein,4,stationary and walking,sights,1,0,0,0,0.5,51.987706,5.832719,16.0,8.0,0.0,0.0
+13,1,Peppelenburg Westerrode,3,stationary,forest/nature_area,1,0,0,0,1.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,2,Peppelenburg Westerrode,3,walking,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,3,Peppelenburg Westerrode,3,cycling,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,4,Peppelenburg Westerrode,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,5,Peppelenburg Westerrode,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,6,Peppelenburg Westerrode,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,7,Peppelenburg Westerrode,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,8,Peppelenburg Westerrode,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,9,Peppelenburg Westerrode,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.073276,5.705409,0.0,0.0,0.0,0.0
+13,10,Peppelenburg Westerrode,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.073276,5.705409,0.0,0.0,0.0,0.0
+14,4,Landgoed Kernhem,4,stationary and walking,sights,1,0,0,0,0.5,52.052812,5.657326,0.0,0.0,0.0,0.0
+14,7,Landgoed Kernhem,4,walking and dog,sights,1,0,0,0,0.0,52.052812,5.657326,0.0,0.0,0.0,0.0
+14,9,Landgoed Kernhem,4,stationary and cycling and dog,sights,1,0,0,0,0.5,52.052812,5.657326,0.0,0.0,0.0,0.0
+15,1,Wekeromse Zand,3,stationary,forest/nature_area,1,0,0,0,1.0,52.100833,5.685278,0.0,0.0,0.0,0.0
+15,2,Wekeromse Zand,3,walking,forest/nature_area,1,0,0,0,0.0,52.100833,5.685278,0.0,0.0,0.0,0.0
+15,4,Wekeromse Zand,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.100833,5.685278,0.0,0.0,0.0,0.0
+15,6,Wekeromse Zand,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.100833,5.685278,0.0,0.0,0.0,0.0
+15,7,Wekeromse Zand,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.100833,5.685278,0.0,0.0,0.0,0.0
+15,9,Wekeromse Zand,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.100833,5.685278,0.0,0.0,0.0,0.0
+16,1,De Betuwe,3,stationary,forest/nature_area,1,0,0,0,1.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,2,De Betuwe,3,walking,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,3,De Betuwe,3,cycling,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,4,De Betuwe,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,5,De Betuwe,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,6,De Betuwe,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,7,De Betuwe,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,8,De Betuwe,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,9,De Betuwe,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.354114,4.904994,0.0,0.0,0.0,0.0
+16,10,De Betuwe,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.354114,4.904994,0.0,0.0,0.0,0.0
+17,1,Roekel,3,stationary,forest/nature_area,1,0,0,0,1.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,2,Roekel,3,walking,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,3,Roekel,3,cycling,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,4,Roekel,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,5,Roekel,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,6,Roekel,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,7,Roekel,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,8,Roekel,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,9,Roekel,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.094921,5.730459,0.0,0.0,0.0,0.0
+17,10,Roekel,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.094921,5.730459,0.0,0.0,0.0,0.0
+18,1,Hoog en Laag Amerongse Bos,3,stationary,forest/nature_area,1,0,0,0,1.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,2,Hoog en Laag Amerongse Bos,3,walking,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,3,Hoog en Laag Amerongse Bos,3,cycling,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,4,Hoog en Laag Amerongse Bos,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,5,Hoog en Laag Amerongse Bos,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,6,Hoog en Laag Amerongse Bos,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,7,Hoog en Laag Amerongse Bos,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,8,Hoog en Laag Amerongse Bos,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,9,Hoog en Laag Amerongse Bos,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.015438,5.473493,0.0,0.0,0.0,0.0
+18,10,Hoog en Laag Amerongse Bos,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.015438,5.473493,0.0,0.0,0.0,0.0
+19,1,Noord Ginkel,3,stationary,forest/nature_area,1,0,0,0,1.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,2,Noord Ginkel,3,walking,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,3,Noord Ginkel,3,cycling,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,4,Noord Ginkel,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,5,Noord Ginkel,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,6,Noord Ginkel,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,7,Noord Ginkel,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,8,Noord Ginkel,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,9,Noord Ginkel,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.045117,5.754157,0.0,0.0,0.0,0.0
+19,10,Noord Ginkel,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.045117,5.754157,0.0,0.0,0.0,0.0
+20,1,Amerongse Bovenpolder,3,stationary,forest/nature_area,1,0,0,0,1.0,51.990694,5.47102,0.0,0.0,0.0,0.0
+20,2,Amerongse Bovenpolder,3,walking,forest/nature_area,1,0,0,0,0.0,51.990694,5.47102,0.0,0.0,0.0,0.0
+20,4,Amerongse Bovenpolder,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.990694,5.47102,0.0,0.0,0.0,0.0
+20,6,Amerongse Bovenpolder,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.990694,5.47102,0.0,0.0,0.0,0.0
+20,7,Amerongse Bovenpolder,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.990694,5.47102,0.0,0.0,0.0,0.0
+20,9,Amerongse Bovenpolder,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.990694,5.47102,0.0,0.0,0.0,0.0
+21,1,Lunters Buurtbosch,3,stationary,forest/nature_area,1,0,0,0,1.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,2,Lunters Buurtbosch,3,walking,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,3,Lunters Buurtbosch,3,cycling,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,4,Lunters Buurtbosch,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,5,Lunters Buurtbosch,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,6,Lunters Buurtbosch,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,7,Lunters Buurtbosch,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,8,Lunters Buurtbosch,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,9,Lunters Buurtbosch,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.090862,5.640354,0.0,0.0,0.0,0.0
+21,10,Lunters Buurtbosch,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.090862,5.640354,0.0,0.0,0.0,0.0
+22,1,Warnsborn,3,stationary,forest/nature_area,1,0,0,0,1.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,2,Warnsborn,3,walking,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,3,Warnsborn,3,cycling,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,4,Warnsborn,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,5,Warnsborn,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,6,Warnsborn,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,7,Warnsborn,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,8,Warnsborn,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,9,Warnsborn,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.010393,5.865505,0.0,0.0,0.0,0.0
+22,10,Warnsborn,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.010393,5.865505,0.0,0.0,0.0,0.0
+23,1,Park zypendaal,2,stationary,park,1,0,0,0,1.0,51.998375,5.895196,0.0,0.0,0.0,0.0
+23,2,Park zypendaal,2,walking,park,1,0,0,0,0.0,51.998375,5.895196,0.0,0.0,0.0,0.0
+23,4,Park zypendaal,2,stationary and walking,park,1,0,0,0,0.5,51.998375,5.895196,0.0,0.0,0.0,0.0
+23,6,Park zypendaal,2,stationary and dog,park,1,0,0,0,0.0,51.998375,5.895196,0.0,0.0,0.0,0.0
+23,7,Park zypendaal,2,walking and dog,park,1,0,0,0,0.0,51.998375,5.895196,0.0,0.0,0.0,0.0
+23,9,Park zypendaal,2,stationary and walking and dog,park,1,0,0,0,0.5,51.998375,5.895196,0.0,0.0,0.0,0.0
+24,1,Zuid Ginkel,3,stationary,forest/nature_area,1,0,0,0,1.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,2,Zuid Ginkel,3,walking,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,3,Zuid Ginkel,3,cycling,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,4,Zuid Ginkel,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,5,Zuid Ginkel,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,6,Zuid Ginkel,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,7,Zuid Ginkel,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,8,Zuid Ginkel,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,9,Zuid Ginkel,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.037749,5.735718,0.0,0.0,0.0,0.0
+24,10,Zuid Ginkel,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.037749,5.735718,0.0,0.0,0.0,0.0
+25,1,Het nationale park de hoge veluwe,2,stationary,park,1,0,0,0,1.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,2,Het nationale park de hoge veluwe,2,walking,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,3,Het nationale park de hoge veluwe,2,cycling,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,4,Het nationale park de hoge veluwe,2,stationary and walking,park,1,0,0,0,0.5,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,5,Het nationale park de hoge veluwe,2,stationary and cycling,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,6,Het nationale park de hoge veluwe,2,stationary and dog,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,7,Het nationale park de hoge veluwe,2,walking and dog,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,8,Het nationale park de hoge veluwe,2,cycling and dog,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,9,Het nationale park de hoge veluwe,2,stationary and walking and dog,park,1,0,0,0,0.5,52.078669,5.832456,13.4,6.7,0.0,4.75
+25,10,Het nationale park de hoge veluwe,2,stationary and cycling and dog,park,1,0,0,0,0.0,52.078669,5.832456,13.4,6.7,0.0,4.75
+26,4,Burgers zoo,4,stationary and walking,sights,1,0,0,0,0.5,52.010245,5.901446,28.0,25.5,0.0,8.5
+27,1,Park sonsbeek,2,stationary,park,1,0,0,0,1.0,51.987739,5.902108,0.0,0.0,0.0,0.0
+27,2,Park sonsbeek,2,walking,park,1,0,0,0,0.0,51.987739,5.902108,0.0,0.0,0.0,0.0
+27,4,Park sonsbeek,2,stationary and walking,park,1,0,0,0,0.5,51.987739,5.902108,0.0,0.0,0.0,0.0
+27,6,Park sonsbeek,2,stationary and dog,park,1,0,0,0,0.0,51.987739,5.902108,0.0,0.0,0.0,0.0
+27,7,Park sonsbeek,2,walking and dog,park,1,0,0,0,0.0,51.987739,5.902108,0.0,0.0,0.0,0.0
+27,9,Park sonsbeek,2,stationary and walking and dog,park,1,0,0,0,0.5,51.987739,5.902108,0.0,0.0,0.0,0.0
+28,4,Het nederlands openluchtmuseum,4,stationary and walking,sights,1,0,0,0,0.5,52.009949,5.906641,20.0,15.0,0.0,7.0
+28,7,Het nederlands openluchtmuseum,4,walking and dog,sights,1,0,0,0,0.0,52.009949,5.906641,20.0,15.0,0.0,7.0
+28,9,Het nederlands openluchtmuseum,4,stationary and walking and dog,sights,1,0,0,0,0.5,52.009949,5.906641,20.0,15.0,0.0,7.0
+29,1,Park angerenstein,2,stationary,park,1,0,0,0,1.0,51.993231,5.940176,0.0,0.0,0.0,0.0
+29,2,Park angerenstein,2,walking,park,1,0,0,0,0.0,51.993231,5.940176,0.0,0.0,0.0,0.0
+29,4,Park angerenstein,2,stationary and walking,park,1,0,0,0,0.5,51.993231,5.940176,0.0,0.0,0.0,0.0
+29,6,Park angerenstein,2,stationary and dog,park,1,0,0,0,0.0,51.993231,5.940176,0.0,0.0,0.0,0.0
+29,7,Park angerenstein,2,walking and dog,park,1,0,0,0,0.0,51.993231,5.940176,0.0,0.0,0.0,0.0
+29,9,Park angerenstein,2,stationary and walking and dog,park,1,0,0,0,0.5,51.993231,5.940176,0.0,0.0,0.0,0.0
+30,1,Park en kasteel rosendael,2,stationary,park,1,0,0,0,1.0,52.009637,5.96365,14.5,5.0,0.0,0.0
+30,2,Park en kasteel rosendael,2,walking,park,1,0,0,0,0.0,52.009637,5.96365,14.5,5.0,0.0,0.0
+30,4,Park en kasteel rosendael,2,stationary and walking,park,1,0,0,0,0.5,52.009637,5.96365,14.5,5.0,0.0,0.0
+30,7,Park en kasteel rosendael,2,walking and dog,park,1,0,0,0,0.0,52.009637,5.96365,14.5,5.0,0.0,0.0
+30,9,Park en kasteel rosendael,2,stationary and walking and dog,park,1,0,0,0,0.5,52.009637,5.96365,13.5,5.0,0.0,0.0
+31,1,Nationaal park_utrechtse heuvelrug,2,stationary,park,1,0,0,0,1.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,2,Nationaal park_utrechtse heuvelrug,2,walking,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,3,Nationaal park_utrechtse heuvelrug,2,cycling,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,4,Nationaal park_utrechtse heuvelrug,2,stationary and walking,park,1,0,0,0,0.5,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,5,Nationaal park_utrechtse heuvelrug,2,stationary and cycling,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,6,Nationaal park_utrechtse heuvelrug,2,stationary and dog,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,7,Nationaal park_utrechtse heuvelrug,2,walking and dog,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,8,Nationaal park_utrechtse heuvelrug,2,cycling and dog,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,9,Nationaal park_utrechtse heuvelrug,2,stationary and walking and dog,park,1,0,0,0,0.5,52.044465,5.365688,0.0,0.0,0.0,0.0
+31,10,Nationaal park_utrechtse heuvelrug,2,stationary and cycling and dog,park,1,0,0,0,0.0,52.044465,5.365688,0.0,0.0,0.0,0.0
+32,1,Groesbeekse bos,3,stationary,forest/nature_area,1,0,0,0,1.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,2,Groesbeekse bos,3,walking,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,3,Groesbeekse bos,3,cycling,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,4,Groesbeekse bos,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,5,Groesbeekse bos,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,6,Groesbeekse bos,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,7,Groesbeekse bos,3,walking and dog,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,8,Groesbeekse bos,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,9,Groesbeekse bos,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,51.783602,5.902898,0.0,0.0,0.0,0.0
+32,10,Groesbeekse bos,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,51.783602,5.902898,0.0,0.0,0.0,0.0
+33,1,Veluwetransferium posbank,3,stationary,forest/nature_area,1,0,0,0,1.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,2,Veluwetransferium posbank,3,walking,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,3,Veluwetransferium posbank,3,cycling,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,4,Veluwetransferium posbank,3,stationary and walking,forest/nature_area,1,0,0,0,0.5,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,5,Veluwetransferium posbank,3,stationary and cycling,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,6,Veluwetransferium posbank,3,stationary and dog,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,7,Veluwetransferium posbank,3,walking and dog,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,8,Veluwetransferium posbank,3,cycling and dog,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,9,Veluwetransferium posbank,3,stationary and walking and dog,forest/nature_area,1,0,0,0,0.5,52.015792,6.024913,0.0,0.0,0.0,0.0
+33,10,Veluwetransferium posbank,3,stationary and cycling and dog,forest/nature_area,1,0,0,0,0.0,52.015792,6.024913,0.0,0.0,0.0,0.0

@@ -1,0 +1,22 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Generated simulation outputs
+output/
+tests/output/
+data/
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+acrer_py.Rproj

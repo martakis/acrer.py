@@ -1,0 +1,4 @@
+transport_type_ID,transport_type_definition,maximum_of_total_time,wait_time_per_full_travel,minimum_distance_used,maximum_distance_used,speed_of_transport_type,fixed_costs_per_transport_type,per_km_costs_per_transport_type,per_person_costs_per_transport_type,per_km_en_per_person_costs_per_transport_type
+1,on foot,60,0,0,4,0,0,0.0,0,0
+2,bicycle,50,0,0,25,20,0,0.0,0,0
+3,car,40,0,0,100,60,0,0.21,0,0

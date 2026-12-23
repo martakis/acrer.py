@@ -1,0 +1,11 @@
+activity_pattern,activity_pattern_definition,fixed_costs_per_activity,costs_per_hour_per_activity,costs_per_person_per_activity,costs_per_hour_and_person_per_activity
+1,stationary,0.0,0.0,0.0,1.0
+2,walking,0.0,0.0,0.0,0.0
+3,cycling,0.0,0.0,0.0,0.0
+4,stationary_and_walking,0.0,0.0,0.0,0.5
+5,stationary_and_cycling,0.0,0.0,0.0,0.0
+6,stationary_and_dog,0.0,0.0,0.0,0.0
+7,walking_and_dog,0.0,0.0,0.0,0.0
+8,cycling_and_dog,0.0,0.0,0.0,0.0
+9,stationary_and_walking_and_dog,0.0,0.0,0.0,0.5
+10,stationary_and_cycling_and_dog,0.0,0.0,0.0,0.0

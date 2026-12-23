@@ -12,12 +12,30 @@ authors = [
 ]
 license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.9"
+keywords = ["accessibility", "recreation", "urban planning", "microsimulation", "optimization"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering"
+]
 dependencies = [
     "numpy>=1.20.0",
     "pandas>=1.5.0",
     "scipy>=1.9.0",
     "openpyxl>=3.0.0"
 ]
+
+[project.urls]
+Homepage = "https://github.com/martakis/acrer.py"
+Repository = "https://github.com/martakis/acrer.py"
+Issues = "https://github.com/martakis/acrer.py/issues"
 
 [project.optional-dependencies]
 spatial = ["geopandas>=0.12.0", "shapely>=2.0.0"]

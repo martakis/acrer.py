@@ -1,0 +1,34 @@
+RecrID,recreation_areas,Latitude_in_degrees,Longitude_in_degrees,type_of_recreation_areas,type_of_recreation_areas_definition,price_of_sights_or_park_per_adult,price_of_sights_or_park_per_child,price_of_sights_or_park_per_dog,price_of_parking
+1,Beeldengalerij Het Depot,51.968397,5.675371,4,sights,0.0,0.0,0.0,0.0
+2,Arboretum Belmonte,51.966382,5.690661,2,park,0.0,0.0,0.0,0.0
+3,Wageningen Berg en Bergpad,51.971111,5.705,3,forest/nature_area,0.0,0.0,0.0,0.0
+4,Arboretum de Dreijen,51.968015,5.677742,2,park,0.0,0.0,0.0,0.0
+5,Uitwaarden Wageningen,51.970371,5.688236,3,forest/nature_area,0.0,0.0,0.0,0.0
+6,Renkums Beekdal,51.986971,5.730068,3,forest/nature_area,0.0,0.0,0.0,0.0
+7,Utrechtse Heuvelrug_Grebbeberg,51.953611,5.595,3,forest/nature_area,0.0,0.0,0.0,0.0
+8,De Blauwe Kamer,51.943529,5.615795,3,forest/nature_area,0.0,0.0,0.0,0.0
+9,Ouwehands Dierenpark Rhenen,51.957022,5.590217,4,sights,29.5,26.5,5.5,8.0
+10,Kasteel Doorwerth,51.966753,5.788657,4,sights,12.0,5.0,0.0,0.0
+11,Edese bos,52.052369,5.688275,3,forest/nature_area,0.0,0.0,0.0,0.0
+12,Airborne museum hartenstein,51.987706,5.832719,4,sights,16.0,8.0,0.0,0.0
+13,Peppelenburg Westerrode,52.073276,5.705409,3,forest/nature_area,0.0,0.0,0.0,0.0
+14,Landgoed Kernhem,52.052812,5.657326,4,sights,0.0,0.0,0.0,0.0
+15,Wekeromse Zand,52.100833,5.685278,3,forest/nature_area,0.0,0.0,0.0,0.0
+16,Kasteel Soelen,51.91018,5.4013,3,forest/nature_area,0.0,0.0,0.0,0.0
+17,Roekel,52.094921,5.730459,3,forest/nature_area,0.0,0.0,0.0,0.0
+18,Hoog en Laag Amerongse Bos,52.015438,5.473493,3,forest/nature_area,0.0,0.0,0.0,0.0
+19,Noord Ginkel,52.045117,5.754157,3,forest/nature_area,0.0,0.0,0.0,0.0
+20,Amerongse Bovenpolder,51.990694,5.47102,3,forest/nature_area,0.0,0.0,0.0,0.0
+21,Lunters Buurtbosch,52.090862,5.640354,3,forest/nature_area,0.0,0.0,0.0,0.0
+22,Warnsborn,52.010393,5.865505,4,sights,0.0,0.0,0.0,0.0
+23,Park zypendaal,51.998375,5.895196,2,park,0.0,0.0,0.0,0.0
+24,Zuid Ginkel,52.037749,5.735718,3,forest/nature_area,0.0,0.0,0.0,0.0
+25,Het nationale park de hoge veluwe,52.078669,5.832456,2,park,13.4,6.7,0.0,4.75
+26,Burgers zoo,52.010245,5.901446,4,sights,28.0,25.5,0.0,8.5
+27,Park sonsbeek,51.987739,5.902108,2,park,0.0,0.0,0.0,0.0
+28,Het nederlands openluchtmuseum,52.009949,5.906641,4,sights,20.0,15.0,0.0,7.0
+29,Park angerenstein,51.993231,5.940176,2,park,0.0,0.0,0.0,0.0
+30,Park en kasteel rosendael,52.009637,5.96365,2,park,14.5,5.0,0.0,0.0
+31,Nationaal Park_Utrechtse Heuvelrug,52.044465,5.365688,2,park,0.0,0.0,0.0,0.0
+32,Groesbeekse bos,51.783602,5.902898,3,forest/nature_area,0.0,0.0,0.0,0.0
+33,Veluwetransferium posbank,52.015792,6.024913,3,forest/nature_area,0.0,0.0,0.0,0.0

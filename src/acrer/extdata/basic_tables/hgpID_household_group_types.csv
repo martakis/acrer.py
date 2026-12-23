@@ -1,0 +1,53 @@
+hgpID,household_types,household_types_definition,group_types,number_of_adults,age_of_adults,group_types_definition,number_of_children,dog,number_of_groups,number_of_persons,age_of_the_child
+1.0,1.0,single < 45 years old without children,1.0,1.0,<45,single adult,0.0,0.0,1.0,1.0,
+2.0,1.0,single < 45 years old without children,2.0,1.0,<45,single adult with a car,0.0,0.0,1.0,1.0,
+3.0,1.0,single < 45 years old without children,3.0,1.0,<45,single adult with a dog,0.0,1.0,1.0,1.0,
+4.0,1.0,single < 45 years old without children,4.0,1.0,<45,single adult with a dog and with a car,0.0,1.0,1.0,1.0,
+5.0,2.0,single > 45 years old without children,1.0,1.0,>45,single adult,0.0,0.0,1.0,1.0,
+6.0,2.0,single > 45 years old without children,2.0,1.0,>45,single adult with a car,0.0,0.0,1.0,1.0,
+7.0,2.0,single > 45 years old without children,3.0,1.0,>45,single adult with a dog,0.0,1.0,1.0,1.0,
+8.0,2.0,single > 45 years old without children,4.0,1.0,>45,single adult with a dog and with a car,0.0,1.0,1.0,1.0,
+9.0,3.0,single with two children and < 6 years old,9.0,1.0,,single child,2.0,0.0,2.0,1.0,<6
+10.0,3.0,single with two children and < 6 years old,10.0,1.0,,single child with a dog,2.0,1.0,2.0,1.0,<6
+11.0,3.0,single with two children and < 6 years old,11.0,1.0,,adult with children,2.0,0.0,1.0,3.0,<6
+12.0,3.0,single with two children and < 6 years old,12.0,1.0,,adult with children and with a car,2.0,0.0,1.0,3.0,<6
+13.0,3.0,single with two children and < 6 years old,13.0,1.0,,adult with children and with a dog ,2.0,1.0,1.0,3.0,<6
+14.0,3.0,single with two children and < 6 years old,14.0,1.0,,adult with children and with a dog and with a car,2.0,1.0,1.0,3.0,<6
+15.0,4.0,single with two children and 6-12 years old,9.0,1.0,,single child,2.0,0.0,2.0,1.0,6-12
+16.0,4.0,single with two children and 6-12 years old,10.0,1.0,,single child with a dog,2.0,1.0,2.0,1.0,6-12
+17.0,4.0,single with two children and 6-12 years old,11.0,1.0,,adult with children,2.0,0.0,1.0,3.0,6-12
+18.0,4.0,single with two children and 6-12 years old,12.0,1.0,,adult with children and with a car,2.0,0.0,1.0,3.0,6-12
+19.0,4.0,single with two children and 6-12 years old,13.0,1.0,,adult with children and with a dog,2.0,1.0,1.0,3.0,6-12
+20.0,4.0,single with two children and 6-12 years old,14.0,1.0,,adult with children and with a dog and with a car,2.0,1.0,1.0,3.0,6-12
+21.0,5.0,single with two children and >12 years old,9.0,1.0,,single child,2.0,0.0,2.0,1.0,>12
+22.0,5.0,single with two children and >12 years old,10.0,1.0,,single child with a dog,2.0,1.0,2.0,1.0,>12
+23.0,5.0,single with two children and >12 years old,11.0,1.0,,adult with children,2.0,0.0,1.0,3.0,>12
+24.0,5.0,single with two children and >12 years old,12.0,1.0,,adult with children and with a car,2.0,0.0,1.0,3.0,>12
+25.0,5.0,single with two children and >12 years old,13.0,1.0,,adult with children and with a dog,2.0,1.0,1.0,3.0,>12
+26.0,5.0,single with two children and >12 years old,14.0,1.0,,adult with children and with a dog and with a car,2.0,1.0,1.0,3.0,>12
+27.0,6.0,couple < 45 years old without children,5.0,2.0,<45,adults  without children,0.0,0.0,1.0,2.0,
+28.0,6.0,couple < 45 years old without children,6.0,2.0,<45,adults  without children wit a dog,0.0,1.0,1.0,2.0,
+29.0,6.0,couple < 45 years old without children,7.0,2.0,<45,adults  without children and with a car,0.0,0.0,1.0,2.0,
+30.0,6.0,couple < 45 years old without children,8.0,2.0,<45,adults  without children and with a dog and with a car,0.0,1.0,1.0,2.0,
+31.0,7.0,couple > 45 years old without children,5.0,2.0,>45,adults  without children,0.0,0.0,1.0,2.0,
+32.0,7.0,couple > 45 years old without children,6.0,2.0,>45,adults  without children wit a dog,0.0,1.0,1.0,2.0,
+33.0,7.0,couple > 45 years old without children,7.0,2.0,>45,adults  without children and with a car,0.0,0.0,1.0,2.0,
+34.0,7.0,couple > 45 years old without children,8.0,2.0,>45,adults  without children and with a dog and with a car,0.0,1.0,1.0,2.0,
+35.0,8.0,couple with two children and < 6 years old,9.0,2.0,,single child,2.0,0.0,2.0,1.0,<6
+36.0,8.0,couple with two children and < 6 years old,10.0,2.0,,single child with a dog,2.0,1.0,2.0,1.0,<6
+37.0,8.0,couple with two children and < 6 years old,15.0,2.0,,adults with children,2.0,0.0,1.0,4.0,<6
+38.0,8.0,couple with two children and < 6 years old,16.0,2.0,,adults with children and with a car,2.0,0.0,1.0,4.0,<6
+39.0,8.0,couple with two children and < 6 years old,17.0,2.0,,adults with children and with a dog,2.0,1.0,1.0,4.0,<6
+40.0,8.0,couple with two children and < 6 years old,18.0,2.0,,adults with children and with a dog and with a car,2.0,1.0,1.0,4.0,<6
+41.0,9.0,couple with two children and 6-12 years old,9.0,2.0,,single child,2.0,0.0,2.0,1.0,6-12
+42.0,9.0,couple with two children and 6-12 years old,10.0,2.0,,single child with a dog,2.0,1.0,2.0,1.0,6-12
+43.0,9.0,couple with two children and 6-12 years old,15.0,2.0,,adults with children,2.0,0.0,1.0,4.0,6-12
+44.0,9.0,couple with two children and 6-12 years old,16.0,2.0,,adults with children and with a car,2.0,0.0,1.0,4.0,6-12
+45.0,9.0,couple with two children and 6-12 years old,17.0,2.0,,adults with children and with a dog,2.0,1.0,1.0,4.0,6-12
+46.0,9.0,couple with two children and 6-12 years old,18.0,2.0,,adults with children and with a dog and with a car,2.0,1.0,1.0,4.0,6-12
+47.0,10.0,couple with two children and >12 years old,9.0,2.0,,single child,2.0,0.0,2.0,1.0,>12
+48.0,10.0,couple with two children and >12 years old,10.0,2.0,,single child with a dog,2.0,1.0,2.0,1.0,>12
+49.0,10.0,couple with two children and >12 years old,15.0,2.0,,adults with children,2.0,0.0,1.0,4.0,>12
+50.0,10.0,couple with two children and >12 years old,16.0,2.0,,adults with children and with a car,2.0,0.0,1.0,4.0,>12
+51.0,10.0,couple with two children and >12 years old,17.0,2.0,,adults with children and with a dog,2.0,1.0,1.0,4.0,>12
+52.0,10.0,couple with two children and >12 years old,18.0,2.0,,adults with children and with a dog and with a car,2.0,1.0,1.0,4.0,>12
