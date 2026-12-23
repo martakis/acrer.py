@@ -1,9 +1,35 @@
 # ACRER (Python Edition)
 
+[![PyPI version](https://img.shields.io/pypi/v/acrer.svg)](https://pypi.org/project/acrer/)
+[![Python Tests](https://github.com/martakis/acrer.py/actions/workflows/python-tests.yml/badge.svg)](https://github.com/martakis/acrer.py/actions/workflows/python-tests.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![R CRAN](https://img.shields.io/badge/R%20CRAN-ACRER-276DC3.svg)](https://CRAN.R-project.org/package=ACRER)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25385388.svg)](https://doi.org/10.5281/zenodo.25385388)
 
-**ACRER** (*Accessibility for Recreation in Python*) is a standalone, pure-Python implementation of the R package **ACRER** (Martakis, 2021). It implements an optimization and simulation model for urban recreation accessibility across origin postal codes (`zip_code`) and destination recreation areas (`RecrID`).
+**ACRER** (*Accessibility for Recreation in Python*) is a standalone, pure-Python implementation of the CRAN R package [**ACRER**](https://CRAN.R-project.org/package=ACRER) (Martakis, 2021). It implements an optimization and spatial microsimulation model for urban recreation accessibility across origin postal codes (`zip_code`) and destination recreation areas (`RecrID`).
+
+---
+
+## 📦 Installation
+
+Install the stable release directly from **PyPI**:
+
+```bash
+pip install acrer
+```
+
+With optional spatial (`geopandas`, `shapely`) or external QP solver (`qpsolvers`, `quadprog`) extras:
+
+```bash
+pip install "acrer[spatial,qp]"
+```
+
+Or install the latest development version directly from **GitHub**:
+
+```bash
+pip install "git+https://github.com/martakis/acrer.py.git"
+```
 
 ---
 
@@ -81,5 +107,14 @@ acrer_py/
 ## 🧪 Testing
 
 ```bash
+pip install ".[dev]"
 pytest -v
 ```
+
+---
+
+## 📚 Citation & Related Resources
+
+- **Python package (PyPI):** https://pypi.org/project/acrer/
+- **R counterpart (CRAN):** Martakis, G. (2021). *ACRER: Accessibility for Recreation Model Developed in R*. https://doi.org/10.32614/CRAN.package.ACRER · [GitHub](https://github.com/martakis/ACRER)
+- **Open benchmark dataset & workflow (Zenodo):** https://doi.org/10.5281/zenodo.25385388
